@@ -137,7 +137,7 @@ export default function Contact() {
                         <div className="contact-hero-content">
                             <span className="badge contact-hero-animate">Get In Touch</span>
                             <h1 className="contact-hero-title contact-hero-animate">
-                                Let's Discuss Your <br />
+                                Let&apos;s Discuss Your <br />
                                 <strong>Weighing Requirements</strong>
                             </h1>
                             <p className="contact-hero-subtitle contact-hero-animate">
