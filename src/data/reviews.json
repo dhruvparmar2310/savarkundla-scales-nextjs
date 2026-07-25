@@ -1,0 +1,73 @@
+{
+  "business": {
+    "name": "Savarkundla Scales",
+    "rating": 4.7,
+    "totalReviews": 49,
+    "googleMapsUrl": "https://www.google.com/maps/search/?api=1&query=Savarkundla+Scales+Hyderabad"
+  },
+  "reviews": [
+    {
+      "id": 1,
+      "author": "Pranav Parmar",
+      "rating": 5,
+      "text": "I recently visited Savarkundla Scales in Hyderabad, and I’m extremely satisfied with their service and product quality. They have a wide range of weight machines, sealing machines, and even gold weighing scales, all at very reasonable prices. The staff is knowledgeable, polite, and helped me choose the right machine based on my needs. The product I purchased is accurate, durable, and works perfectly. They also provide great after-sales support, which really adds value. If you’re looking for reliable weighing or sealing machines in Hyderabad, Savarkundla Scales is definitely the best place to visit!",
+      "relativeTime": "Recently"
+    },
+    {
+      "id": 2,
+      "author": "Jay Mehta",
+      "rating": 5,
+      "text": "Excellent service and a variety of products available at a good price",
+      "relativeTime": "2 months ago"
+    },
+    {
+      "id": 3,
+      "author": "amit sharma",
+      "rating": 5,
+      "text": "I have been purchasing weighing scales from them for couple of years they have utmost quality standard and service expertise. Definitely recommended",
+      "relativeTime": "7 months ago"
+    },
+    {
+      "id": 4,
+      "author": "SANMIT TRAVEL & TOURS",
+      "rating": 5,
+      "text": "Happy to take the best product from the best store.",
+      "relativeTime": "1 months ago"
+    },
+    {
+      "id": 5,
+      "author": "Vishal Parikh",
+      "rating": 5,
+      "text": "Best place to buy weighing scales from",
+      "relativeTime": "1 months ago"
+    },
+    {
+      "id": 6,
+      "author": "Jaiprakash Rangdal",
+      "rating": 5,
+      "text": "Best quality and reasonable prices",
+      "relativeTime": "1 months ago"
+    },
+    {
+      "id": 7,
+      "author": "Slnss Vrm24",
+      "rating": 5,
+      "text": "This Dealer very honestly,Best price good Product",
+      "relativeTime": "1 months ago"
+    },
+    {
+      "id": 8,
+      "author": "anil kumar",
+      "rating": 5,
+      "text": "I have purchased mk industries brand weighing scale ⚖️ which is outstanding and good performance",
+      "relativeTime": "1 months ago"
+    },
+    {
+      "id": 9,
+      "author": "Saritha Vadluri",
+      "rating": 5,
+      "text": "Good Dealer in Weighing machine",
+      "relativeTime": "1 months ago"
+    }
+  ]
+}

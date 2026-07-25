@@ -1,0 +1,505 @@
+/* ==========================================================================
+   Customer Trust - Premium White Luminous Theme
+   ========================================================================== */
+
+   .customer-trust-light {
+    position: relative;
+    overflow: hidden;
+    padding: 9rem 0;
+    background-color: #ffffff;
+    color: #0f172a;
+
+    .container {
+        max-width: 85rem;
+        margin: 0 auto;
+        padding: 0 2rem;
+        position: relative;
+        z-index: 2;
+    }
+}
+
+/* ---------------- Ambient Background Lighting & Grid ---------------- */
+.trust-glow {
+    position: absolute;
+    border-radius: 50%;
+    pointer-events: none;
+    filter: blur(120px);
+    z-index: 1;
+}
+
+.trust-glow-top {
+    top: -12rem;
+    left: -10rem;
+    width: 45rem;
+    height: 45rem;
+    background: radial-gradient(circle, rgba(56, 189, 248, 0.12) 0%, transparent 70%);
+}
+
+.trust-glow-bottom {
+    bottom: -12rem;
+    right: -10rem;
+    width: 45rem;
+    height: 45rem;
+    background: radial-gradient(circle, rgba(99, 102, 241, 0.08) 0%, transparent 70%);
+}
+
+.trust-grid-overlay {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    z-index: 1;
+    opacity: 0.04;
+    background-image: 
+        linear-gradient(#0f172a 1px, transparent 1px),
+        linear-gradient(90deg, #0f172a 1px, transparent 1px);
+    background-size: 3.5rem 3.5rem;
+    mask-image: radial-gradient(ellipse at 50% 50%, black 0%, transparent 80%);
+}
+
+/* ================================================================
+   HEADER
+   ================================================================ */
+
+.trust-header {
+    position: relative;
+    z-index: 2;
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 4rem;
+    margin-bottom: 4.5rem;
+}
+
+.trust-eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.625rem;
+    padding: 0.4rem 0.9rem;
+    border-radius: 3.125rem;
+    background: rgba(14, 165, 233, 0.08);
+    border: 1px solid rgba(14, 165, 233, 0.2);
+    color: #0284c7;
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    margin-bottom: 1.25rem;
+}
+
+.trust-dot {
+    width: 0.45rem;
+    height: 0.45rem;
+    border-radius: 50%;
+    background: #0284c7;
+    box-shadow: 0 0 10px rgba(2, 132, 199, 0.6);
+}
+
+.trust-heading {
+    max-width: 42rem;
+    margin: 0;
+    color: #0f172a;
+    font-size: 3.5rem;
+    font-weight: 850;
+    line-height: 1.08;
+    letter-spacing: -0.03em;
+
+    span {
+        color: #0284c7;
+    }
+}
+
+/* ================================================================
+   SUMMARY SCORE CARD
+   ================================================================ */
+
+.trust-summary {
+    display: flex;
+    align-items: center;
+    gap: 2rem;
+    padding: 1.25rem 1.75rem;
+    border-radius: 1.25rem;
+    background: rgba(255, 255, 255, 0.8);
+    border: 1px solid rgba(15, 231, 255, 0.15);
+    border: 1px solid #e2e8f0;
+    box-shadow: 0 20px 40px -15px rgba(15, 23, 42, 0.05);
+    backdrop-filter: blur(12px);
+}
+
+.trust-rating,
+.trust-count {
+    display: flex;
+    align-items: center;
+    gap: 0.875rem;
+}
+
+.score-badge {
+    display: flex;
+    align-items: center;
+    gap: 0.25rem;
+    padding: 0.35rem 0.75rem;
+    border-radius: 0.75rem;
+    background: #0f172a;
+    color: #ffffff;
+
+    strong {
+        font-size: 1.5rem;
+        font-weight: 850;
+        line-height: 1;
+    }
+
+    .sparkle-icon {
+        color: #fbbf24;
+    }
+}
+
+.trust-count strong {
+    color: #0f172a;
+    font-size: 2rem;
+    font-weight: 850;
+    line-height: 1;
+}
+
+.trust-rating span,
+.trust-count span {
+    display: block;
+    margin-top: 0.25rem;
+    color: #64748b;
+    font-size: 0.6875rem;
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+.trust-rating .review-stars {
+    color: #f59e0b;
+}
+
+.trust-divider {
+    width: 1px;
+    height: 2.5rem;
+    background: #e2e8f0;
+}
+
+/* ================================================================
+   MARQUEE CONTAINER
+   ================================================================ */
+
+.review-marquee {
+    position: relative;
+    z-index: 2;
+    display: flex;
+    flex-direction: column;
+    gap: 1.25rem;
+    width: 100%;
+    overflow: hidden;
+
+    /* Gradient Fades on Left & Right Sides */
+    &::before,
+    &::after {
+        content: '';
+        position: absolute;
+        top: 0;
+        bottom: 0;
+        z-index: 3;
+        width: 10rem;
+        pointer-events: none;
+    }
+
+    &::before {
+        left: 0;
+        background: linear-gradient(90deg, #ffffff 0%, transparent 100%);
+    }
+
+    &::after {
+        right: 0;
+        background: linear-gradient(270deg, #ffffff 0%, transparent 100%);
+    }
+}
+
+.marquee-row {
+    position: relative;
+    width: 100%;
+    padding: 0.5rem 0;
+    overflow: hidden;
+
+    &:hover {
+        .marquee-track {
+            animation-play-state: paused;
+        }
+    }
+}
+
+.marquee-track {
+    display: flex;
+    align-items: stretch;
+    width: max-content;
+    gap: 1.25rem;
+    will-change: transform;
+}
+
+.marquee-left .marquee-track {
+    animation: reviewMarqueeLeft 50s linear infinite;
+}
+
+.marquee-right .marquee-track {
+    animation: reviewMarqueeRight 50s linear infinite;
+}
+
+/* ================================================================
+   REVIEW CARD (WHITE GLASS CARD)
+   ================================================================ */
+
+.review-card {
+    display: flex;
+    flex-direction: column;
+    flex-shrink: 0;
+    width: 24rem;
+    min-height: 16rem;
+    padding: 1.75rem;
+    border-radius: 1.25rem;
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    box-shadow: 0 10px 30px -10px rgba(15, 23, 42, 0.04);
+    transition: all 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+
+    &:hover {
+        transform: translateY(-0.35rem);
+        border-color: rgba(14, 165, 233, 0.4);
+        box-shadow: 0 20px 40px -12px rgba(14, 165, 233, 0.12);
+
+        .quote-icon {
+            color: #0284c7;
+        }
+    }
+}
+
+/* Card Header */
+.review-card-header {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 1rem;
+    margin-bottom: 1.25rem;
+}
+
+.author-wrapper {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+}
+
+.author-avatar {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 2.5rem;
+    height: 2.5rem;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #0284c7 0%, #0369a1 100%);
+    color: #ffffff;
+    font-size: 0.75rem;
+    font-weight: 800;
+    flex-shrink: 0;
+}
+
+.author-meta strong {
+    display: block;
+    color: #0f172a;
+    font-size: 0.875rem;
+    font-weight: 750;
+    line-height: 1.2;
+}
+
+.verified-tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.25rem;
+    color: #16a34a;
+    font-size: 0.625rem;
+    font-weight: 600;
+    margin-top: 0.2rem;
+}
+
+.review-stars {
+    display: flex;
+    align-items: center;
+    gap: 0.15rem;
+    color: #f59e0b;
+}
+
+/* Card Body Text */
+.review-text {
+    display: -webkit-box;
+    flex: 1;
+    overflow: hidden;
+    margin: 0 0 1.25rem;
+    color: #334155;
+    font-size: 0.9375rem;
+    line-height: 1.7;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 4;
+}
+
+/* Card Footer */
+.review-card-footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding-top: 1rem;
+    border-top: 1px solid #f1f5f9;
+
+    .quote-icon {
+        color: #94a3b8;
+        transition: color 0.35s ease;
+    }
+
+    .source-label {
+        color: #94a3b8;
+        font-size: 0.6875rem;
+        font-weight: 600;
+        text-transform: uppercase;
+        letter-spacing: 0.05em;
+    }
+}
+
+/* ================================================================
+   MARQUEE KEYFRAMES
+   ================================================================ */
+
+@keyframes reviewMarqueeLeft {
+    from {
+        transform: translateX(0);
+    }
+    to {
+        transform: translateX(calc(-50% - 0.625rem));
+    }
+}
+
+@keyframes reviewMarqueeRight {
+    from {
+        transform: translateX(calc(-50% - 0.625rem));
+    }
+    to {
+        transform: translateX(0);
+    }
+}
+
+/* ================================================================
+   FOOTER
+   ================================================================ */
+
+.trust-footer {
+    position: relative;
+    z-index: 2;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 2rem;
+    margin-top: 3.5rem;
+    padding-top: 2rem;
+    border-top: 1px solid #e2e8f0;
+
+    p {
+        margin: 0;
+        color: #64748b;
+        font-size: 0.875rem;
+    }
+}
+
+.google-reviews-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.75rem;
+    color: #0f172a;
+    font-size: 0.875rem;
+    font-weight: 750;
+    text-decoration: none;
+
+    &:hover {
+        .google-link-icon {
+            background: #0284c7;
+            border-color: #0284c7;
+            color: #ffffff;
+            transform: rotate(45deg);
+        }
+    }
+}
+
+.google-link-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 2.5rem;
+    height: 2.5rem;
+    border: 1px solid #cbd5e1;
+    border-radius: 50%;
+    background: #ffffff;
+    color: #0f172a;
+    transition: all 0.35s ease;
+}
+
+/* ==================================================================
+   RESPONSIVE BREAKPOINTS
+   ================================================================== */
+
+@media (max-width: 1200px) {
+    .trust-heading {
+        font-size: 2.85rem;
+    }
+
+    .review-card {
+        width: 21rem;
+    }
+}
+
+@media (max-width: 992px) {
+    .customer-trust-light {
+        padding: 6rem 0;
+    }
+
+    .trust-header {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 2rem;
+    }
+
+    .trust-summary {
+        width: 100%;
+        justify-content: space-around;
+    }
+
+    .trust-footer {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 1.5rem;
+    }
+}
+
+@media (max-width: 576px) {
+    .customer-trust-light {
+        padding: 4.5rem 0;
+    }
+
+    .trust-heading {
+        font-size: 2.25rem;
+    }
+
+    .trust-summary {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 1.25rem;
+    }
+
+    .trust-divider {
+        width: 100%;
+        height: 1px;
+    }
+
+    .review-card {
+        width: 18rem;
+        padding: 1.25rem;
+    }
+
+    .review-text {
+        font-size: 0.875rem;
+    }
+}

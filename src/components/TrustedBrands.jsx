@@ -1,155 +1,81 @@
-import { useEffect, useRef } from 'react'
-import Image from 'next/image'
-import gsap from 'gsap'
-import { ScrollTrigger } from 'gsap/ScrollTrigger'
-import sathiyamLogo from '../../public/images/main-logo.webp'
-import phoenixLogo from '../../public/images/phoenix-logo.jpeg'
+import { useEffect, useRef } from 'react';
+import gsap from 'gsap';
+import { ScrollTrigger } from 'gsap/dist/ScrollTrigger';
 
-gsap.registerPlugin(ScrollTrigger)
+if (typeof window !== 'undefined') {
+    gsap.registerPlugin(ScrollTrigger);
+}
 
-const brands = [
-    {
-        name: 'Satyam',
-        logo: '/images/main-logo.webp'
-    },
-    {
-        name: 'Phoenix',
-        logo: phoenixLogo
-    }
-    // {
-    //     name: "CAS",
-    //     logo: "/images/brands/cas.png",
-    // },
-    // {
-    //     name: "Essae",
-    //     logo: "/images/brands/essae.png",
-    // },
-    // {
-    //     name: "Atom",
-    //     logo: "/images/brands/atom.png",
-    // },
-    // {
-    //     name: "Citizen",
-    //     logo: "/images/brands/citizen.png",
-    // },
-]
+const BRANDS = [
+    { name: 'Sathyam Scales', logo: '/images/main-logo.webp' },
+    { name: 'Contech Instruments', logo: '/images/contech-logo.png' },
+    { name: 'Essae', logo: '/images/Essae-HR-Logo.png' },
+    { name: 'Jackson Electronics', logo: '/images/jackson-logo.jpg' },
+    // { name: 'Konica Digital Scale', logo: '/images/Konica_logo_png.webp' },
+    { name: 'Prime Instruments', logo: '/images/prime-instruments-logo.jpg' },
+    { name: 'Phoenix', logo: '/images/phoenix-logo.jpeg' },
+];
 
 export default function TrustedBrands () {
-    const section = useRef(null)
+    const sectionRef = useRef(null);
 
     useEffect(() => {
+        const section = sectionRef.current;
+        if (!section) return;
+
         const ctx = gsap.context(() => {
-            gsap
-                .timeline({
+            gsap.fromTo(
+                section.querySelectorAll('.brand-reveal'),
+                { y: 30, opacity: 0 },
+                {
+                    y: 0,
+                    opacity: 1,
+                    duration: 0.8,
+                    stagger: 0.12,
+                    ease: 'power3.out',
                     scrollTrigger: {
-                        trigger: section.current,
-                        start: 'top 75%',
-                        once: true
-                    }
-                })
-
-                .from('.brands-badge', {
-                    opacity: 0,
-                    y: 30,
-                    duration: 0.8
-                })
-
-                .from(
-                    '.brands-title',
-                    {
-                        opacity: 0,
-                        y: 45,
-                        duration: 1
+                        trigger: section,
+                        start: 'top 80%',
+                        once: true,
                     },
-                    '-=.4'
-                )
+                }
+            );
+        }, section);
 
-                .from(
-                    '.brands-description',
-                    {
-                        opacity: 0,
-                        y: 35,
-                        duration: 0.8
-                    },
-                    '-=.5'
-                )
-
-                .from(
-                    ".brand-logo",
-                    {
-                        opacity: 0,
-                        y: 40,
-                        scale: 0.9,
-                        stagger: 0.15,
-                        duration: 0.8,
-                        ease: "power3.out"
-                    },
-                    "-=.4"
-                )
-
-                .from(
-                    ".brand-card h4",
-                    {
-                        opacity: 0,
-                        y: 20,
-                        stagger: 0.15,
-                        duration: 0.6
-                    },
-                    "-=.6"
-                )
-
-                .from(
-                    '.brand-features li',
-                    {
-                        opacity: 0,
-                        x: -20,
-                        stagger: 0.15,
-                        duration: 0.5
-                    },
-                    '-=.3'
-                )
-        }, section)
-
-        return () => ctx.revert()
-    }, [])
+        return () => ctx.revert();
+    }, []);
 
     return (
-        <section className='trusted-brands-section' ref={section}>
-            <div className='container'>
-                <span className='brands-badge'>Trusted Brands</span>
+        <section ref={sectionRef} className="trusted-brands-grid-section">
+            <div className="container">
+                <div className="brands-split-container">
+                    {/* LEFT COLUMN: Section Title & Subtitle */}
+                    <div className="brands-header">
+                        <h2 className="brand-reveal main-heading">
+                            Quality equipment. <br />
+                            <span>Proven brands.</span>
+                        </h2>
+                        <p className="brand-reveal lead-subtitle">
+                            We partner with industry-leading manufacturers to deliver dependable weighing accuracy across commercial and industrial operations.
+                        </p>
+                    </div>
 
-                <h2 className='brands-title'>
-                    Authorized Dealer of Leading
-                    <span> Weighing Scale Brands</span>
-                </h2>
-
-                <p className='brands-description'>
-                    We supply genuine weighing scales, platform scales, digital scales and industrial equipment from trusted manufacturers with
-                    complete installation and after-sales support.
-                </p>
-
-                <div className='brands-grid'>
-                    {brands.map((brand, index) => (
-                        <div className='brand-card' key={index}>
-                            <div className='brand-logo'>
-                                <Image src={brand.logo} alt={brand.name} width={120} height={120} className='brand-image' />
-                            </div>
-
-                            <h4>{brand.name}</h4>
+                    {/* RIGHT COLUMN: Grid with Borders */}
+                    <div className="brands-grid-wrapper brand-reveal">
+                        <div className="brands-grid">
+                            {BRANDS.map((brand, idx) => (
+                                <div key={`${brand.name}-${idx}`} className="grid-cell">
+                                    <img
+                                        src={brand.logo}
+                                        alt={`${brand.name} logo`}
+                                        className="brand-logo"
+                                    />
+                                </div>
+                            ))}
                         </div>
-                    ))}
+                    </div>
                 </div>
-
-                <ul className='brand-features'>
-                    <li>✓ Genuine Products</li>
-
-                    <li>✓ Warranty Support</li>
-
-                    <li>✓ Sales & Installation</li>
-
-                    <li>✓ Service & Repair</li>
-                </ul>
             </div>
         </section>
-    )
+    );
 }

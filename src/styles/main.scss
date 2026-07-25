@@ -8,8 +8,17 @@
 @import "./components/product-categories";
 @import "./components/why-choose-us";
 @import "./components/industries-we-serve";
+@import "./components/featured-solutions";
+@import "./components/services-support";
+@import "./components/customer-trust";
+@import "./components/footer";
 
 // Pages
+@import "./pages/about";
+@import "./pages/contact";
+@import "./pages/products";
+@import "./pages/gallery";
+
 * {
     margin: 0;
     padding: 0;

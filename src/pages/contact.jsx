@@ -1,0 +1,301 @@
+import { useEffect, useRef, useState } from 'react';
+import Head from 'next/head';
+import gsap from 'gsap';
+import { ScrollTrigger } from 'gsap/dist/ScrollTrigger';
+
+if (typeof window !== 'undefined') {
+    gsap.registerPlugin(ScrollTrigger);
+}
+
+const CONTACT_INFO = [
+    {
+        icon: (
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+                <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/>
+            </svg>
+        ),
+        title: 'Call Us',
+        details: '+91 98765 43210',
+        subtext: 'Mon - Sat, 9:30 AM to 8:30 PM',
+        action: 'tel:+919876543210',
+        actionText: 'Call Now',
+    },
+    {
+        icon: (
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+                <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/>
+                <circle cx="12" cy="10" r="3"/>
+            </svg>
+        ),
+        title: 'Visit Store',
+        details: 'Siddiamber Bazar, Hyderabad',
+        subtext: 'Opp. Government Boys High School',
+        action: 'https://maps.google.com/maps?vet=10CAAQoqAOahcKEwjA3uP7o-2VAxUAAAAAHQAAAAAQCQ..i&rlz=1C5XQIR_enIN1198IN1198&pvq=CgwvZy8xcTVibGZjNXoiGAoSc2F2YXJrdW5kbGEgc2NhbGVzEAIYAw&lqi=ChxzYXZhcmt1bmRsYSBzY2FsZXMgaHlkZXJhYmFkSL7ZmqmVloCACFooEAAQARgAGAEYAiIcc2F2YXJrdW5kbGEgc2NhbGVzIGh5ZGVyYWJhZJIBFmVsZWN0cm9uaWNzX3dob2xlc2FsZXI&fvr=1&cs=0&um=1&ie=UTF-8&fb=1&gl=in&sa=X&ftid=0x3bcb978081555139:0xacb27a3ca2edb625',
+        actionText: 'Get Directions',
+    },
+    {
+        icon: (
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+                <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/>
+                <polyline points="22,6 12,13 2,6"/>
+            </svg>
+        ),
+        title: 'Email Us',
+        details: 'sales@savarkundlascales.com',
+        subtext: 'Online inquiry support',
+        action: 'mailto:sales@savarkundlascales.com',
+        actionText: 'Send Email',
+    },
+];
+
+export default function Contact() {
+    const heroRef = useRef(null);
+    const formRef = useRef(null);
+    const cardsRef = useRef(null);
+    
+    const [formData, setFormData] = useState({
+        name: '',
+        phone: '',
+        email: '',
+        productType: 'Retail Scales',
+        message: '',
+    });
+
+    const [isSubmitted, setIsSubmitted] = useState(false);
+
+    useEffect(() => {
+        const ctx = gsap.context(() => {
+            // Hero entrance
+            gsap.fromTo(
+                '.contact-hero-animate',
+                { y: 30, opacity: 0 },
+                { y: 0, opacity: 1, duration: 0.8, stagger: 0.15, ease: 'power3.out' }
+            );
+
+            // Cards entrance
+            gsap.fromTo(
+                '.info-card',
+                { y: 40, opacity: 0 },
+                {
+                    y: 0,
+                    opacity: 1,
+                    duration: 0.6,
+                    stagger: 0.15,
+                    ease: 'power2.out',
+                    scrollTrigger: {
+                        trigger: cardsRef.current,
+                        start: 'top 85%',
+                    },
+                }
+            );
+
+            // Form container reveal
+            gsap.fromTo(
+                '.contact-grid',
+                { y: 40, opacity: 0 },
+                {
+                    y: 0,
+                    opacity: 1,
+                    duration: 0.8,
+                    ease: 'power3.out',
+                    scrollTrigger: {
+                        trigger: formRef.current,
+                        start: 'top 80%',
+                    },
+                }
+            );
+        });
+
+        return () => ctx.revert();
+    }, []);
+
+    const handleChange = (e) => {
+        const { name, value } = e.target;
+        setFormData((prev) => ({ ...prev, [name]: value }));
+    };
+
+    const handleSubmit = (e) => {
+        e.preventDefault();
+        // Insert submission logic here
+        setIsSubmitted(true);
+    };
+
+    return (
+        <>
+            <Head>
+                <title>Contact Us | Savarkundla Scales</title>
+                <meta
+                    name="description"
+                    content="Get in touch with Savarkundla Scales in Siddiamber Bazar, Hyderabad for high-precision weighing scales and custom quotes."
+                />
+            </Head>
+
+            <main className="contact-page">
+                {/* ---------- HERO SECTION ---------- */}
+                <section ref={heroRef} className="contact-hero">
+                    <div className="container">
+                        <div className="contact-hero-content">
+                            <span className="badge contact-hero-animate">Get In Touch</span>
+                            <h1 className="contact-hero-title contact-hero-animate">
+                                Let's Discuss Your <br />
+                                <strong>Weighing Requirements</strong>
+                            </h1>
+                            <p className="contact-hero-subtitle contact-hero-animate">
+                                Have questions about our products or need a quotation? Visit our store or leave us a message below.
+                            </p>
+                        </div>
+                    </div>
+                </section>
+
+                {/* ---------- INFO CARDS ---------- */}
+                <section ref={cardsRef} className="info-cards-section">
+                    <div className="container">
+                        <div className="info-cards-grid">
+                            {CONTACT_INFO.map((item, idx) => (
+                                <div key={idx} className="info-card">
+                                    <div className="info-icon">{item.icon}</div>
+                                    <h3 className="info-title">{item.title}</h3>
+                                    <p className="info-details">{item.details}</p>
+                                    <p className="info-subtext">{item.subtext}</p>
+                                    <a
+                                        href={item.action}
+                                        target={item.action.startsWith('http') ? '_blank' : '_self'}
+                                        rel="noopener noreferrer"
+                                        className="info-action-btn"
+                                    >
+                                        <span>{item.actionText}</span>
+                                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+                                            <path d="M5 12h14M12 5l7 7-7 7"/>
+                                        </svg>
+                                    </a>
+                                </div>
+                            ))}
+                        </div>
+                    </div>
+                </section>
+
+                {/* ---------- FORM & MAP SECTION ---------- */}
+                <section ref={formRef} className="form-map-section">
+                    <div className="container">
+                        <div className="contact-grid">
+                            {/* Contact Form */}
+                            <div className="form-wrapper">
+                                <span className="section-label">SEND A MESSAGE</span>
+                                <h2 className="section-title">Request a Quote</h2>
+
+                                {isSubmitted ? (
+                                    <div className="success-banner">
+                                        <div className="success-icon">✓</div>
+                                        <h3>Thank You!</h3>
+                                        <p>Your message has been received. Our team will contact you shortly.</p>
+                                        <button onClick={() => setIsSubmitted(false)} className="reset-btn">
+                                            Send Another Message
+                                        </button>
+                                    </div>
+                                ) : (
+                                    <form onSubmit={handleSubmit} className="contact-form">
+                                        <div className="form-row">
+                                            <div className="form-group">
+                                                <label htmlFor="name">Your Name *</label>
+                                                <input
+                                                    type="text"
+                                                    id="name"
+                                                    name="name"
+                                                    required
+                                                    value={formData.name}
+                                                    onChange={handleChange}
+                                                    placeholder="e.g. Rahul Sharma"
+                                                />
+                                            </div>
+                                            <div className="form-group">
+                                                <label htmlFor="phone">Phone Number *</label>
+                                                <input
+                                                    type="tel"
+                                                    id="phone"
+                                                    name="phone"
+                                                    required
+                                                    value={formData.phone}
+                                                    onChange={handleChange}
+                                                    placeholder="+91 98765 43210"
+                                                />
+                                            </div>
+                                        </div>
+
+                                        <div className="form-row">
+                                            <div className="form-group">
+                                                <label htmlFor="email">Email Address</label>
+                                                <input
+                                                    type="email"
+                                                    id="email"
+                                                    name="email"
+                                                    value={formData.email}
+                                                    onChange={handleChange}
+                                                    placeholder="name@example.com"
+                                                />
+                                            </div>
+                                            <div className="form-group">
+                                                <label htmlFor="productType">Requirement Category</label>
+                                                <select
+                                                    id="productType"
+                                                    name="productType"
+                                                    value={formData.productType}
+                                                    onChange={handleChange}
+                                                >
+                                                    <option value="Retail Scales">Retail Scales</option>
+                                                    <option value="Industrial Platform Scales">Industrial Platform Scales</option>
+                                                    <option value="Precision Laboratory Balances">Precision Balances</option>
+                                                    <option value="Heavy Load Scales">Heavy Load Scales</option>
+                                                    <option value="Custom Solutions">Other / Custom Requirement</option>
+                                                </select>
+                                            </div>
+                                        </div>
+
+                                        <div className="form-group">
+                                            <label htmlFor="message">Message / Specifications</label>
+                                            <textarea
+                                                id="message"
+                                                name="message"
+                                                rows="4"
+                                                value={formData.message}
+                                                onChange={handleChange}
+                                                placeholder="Tell us about your required scale capacity, accuracy, or features..."
+                                            ></textarea>
+                                        </div>
+
+                                        <button type="submit" className="submit-btn">
+                                            <span>Send Inquiry</span>
+                                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+                                                <line x1="22" y1="2" x2="11" y2="13"></line>
+                                                <polygon points="22 2 15 22 11 13 2 9 22 2"></polygon>
+                                            </svg>
+                                        </button>
+                                    </form>
+                                )}
+                            </div>
+
+                            {/* Map Container */}
+                            <div className="map-wrapper">
+                                <div className="map-card">
+                                    <iframe
+                                        title="Savarkundla Scales Location"
+                                        src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3807.5452291079555!2d78.4735!3d17.3736!2m3!1f0!0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3bcb978081555139%3A0xacb27a3ca2edb625!2sSiddiamber%20Bazar%2C%20Hyderabad!5e0!3m2!1sen!2sin!4v1700000000000!5m2!1sen!2sin"
+                                        width="100%"
+                                        height="100%"
+                                        style={{ border: 0 }}
+                                        allowFullScreen=""
+                                        loading="lazy"
+                                        referrerPolicy="no-referrer-when-downgrade"
+                                    ></iframe>
+                                    <div className="map-overlay-badge">
+                                        <strong>Store Location</strong>
+                                        <span>Siddiamber Bazar, Hyderabad</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+            </main>
+        </>
+    );
+}

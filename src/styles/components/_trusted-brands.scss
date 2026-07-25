@@ -1,210 +1,177 @@
-.trusted-brands-section {
+/* ==========================================================================
+   Spacious Grid-Border Trusted Brands Section
+   ========================================================================== */
+
+.trusted-brands-grid-section {
     position: relative;
+    padding: 7rem 0;
+    background-color: $secondary; // Navy/Dark background
+    color: $white;
 
-    padding: 120px 0;
-
-    background: #fff;
-
-    overflow: hidden;
-
-    &::before {
-        content: '';
-
-        position: absolute;
-
-        width: 550px;
-
-        height: 550px;
-
-        right: -180px;
-
-        top: -120px;
-
-        border-radius: 50%;
-
-        background: radial-gradient(circle, rgba(59, 130, 246, 0.12), transparent 70%);
-
-        filter: blur(60px);
+    .container {
+        max-width: 85rem; // 1360px
+        margin: 0 auto;
+        padding: 0 2rem;
     }
 }
 
-.brands-badge {
-    display: inline-flex;
-
-    padding: 12px 22px;
-
-    border-radius: 40px;
-
-    background: #e8f3ff;
-
-    color: #2563eb;
-
-    font-weight: 600;
-
-    margin-bottom: 20px;
+/* ---------------- Main Split Grid Layout ---------------- */
+.brands-split-container {
+    display: grid;
+    grid-template-columns: 1fr 1.25fr;
+    align-items: center;
+    gap: 5rem;
 }
 
-.brands-title {
-    font-size: 52px;
+/* ---------------- Left Header Column ---------------- */
+.brands-header {
+    .main-heading {
+        font-size: 3rem;
+        font-weight: 800;
+        line-height: 1.15;
+        letter-spacing: -0.03em;
+        color: $white;
+        margin-bottom: 1.25rem;
 
-    line-height: 1.15;
+        span {
+            color: $accent;
+        }
+    }
 
-    font-weight: 800;
-
-    max-width: 700px;
-
-    margin-bottom: 20px;
-
-    span {
-        color: #3b82f6;
+    .lead-subtitle {
+        font-size: 1.0625rem;
+        line-height: 1.65;
+        color: rgba($white, 0.65);
+        margin: 0;
+        max-width: 28rem;
     }
 }
 
-.brands-description {
-    max-width: 720px;
-
-    font-size: 18px;
-
-    line-height: 1.8;
-
-    color: #64748b;
-
-    margin-bottom: 70px;
+/* ---------------- Right Bordered Grid ---------------- */
+.brands-grid-wrapper {
+    position: relative;
 }
 
 .brands-grid {
     display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    border-top: 1px solid rgba($white, 0.12);
+    border-left: 1px solid rgba($white, 0.12);
 
-    grid-template-columns: repeat(6, 1fr);
+    .grid-cell {
+        position: relative;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        height: 8.5rem;
+        padding: 1.25rem;
 
-    gap: 24px;
+        // Base right & bottom grid lines
+        border-right: 1px solid rgba($white, 0.12);
+        border-bottom: 1px solid rgba($white, 0.12);
 
-    margin-bottom: 60px;
-}
+        background: rgba(255, 255, 255, 0.02);
+        transition: background $transition;
 
-.brand-card {
-    background: #fff;
+        /* Complete 4-sided Hover Border Overlay */
+        &::after {
+            content: '';
+            position: absolute;
+            inset: -1px;
+            border: 1px solid $accent;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity $transition;
+            z-index: 2;
+        }
 
-    border: 1px solid #e5e7eb;
+        /* Logo Image styling */
+        .brand-logo {
+            max-height: 7rem;
+            max-width: 85%;
+            width: auto;
+            object-fit: contain;
 
-    border-radius: 24px;
+            /* Brightness balance for dark background */
+            filter: grayscale(80%);
+            transition: filter 0.35s ease, transform 0.35s ease;
+        }
 
-    padding: 35px 20px;
+        /* Hover Interactions */
+        &:hover {
+            background: rgba($white, 0.06);
 
-    text-align: center;
+            &::after {
+                opacity: 1;
+            }
 
-    transition: 0.35s;
-
-    cursor: pointer;
-
-    box-shadow: 0 15px 35px rgba(15, 23, 42, 0.04);
-
-    &:hover {
-        transform: translateY(-12px);
-
-        border-color: #60a5fa;
-
-        box-shadow: 0 25px 55px rgba(59, 130, 246, 0.18);
+            .brand-logo {
+                filter: brightness(1) opacity(1);
+                transform: scale(1.06);
+            }
+        }
     }
 }
 
-.brand-logo {
-    width: 120px;
-    height: 120px;
-    margin: 0 auto 20px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-
-    .brand-image {
-        width: 100%;
-        height: 100%;
-        object-fit: contain;
-    }
-}
-
-.brand-card:hover img {
-    transform: scale(1.08);
-}
-
-.brand-card h4 {
-    font-size: 18px;
-
-    font-weight: 700;
-
-    color: #0f172a;
-}
-
-.brand-features {
-    display: flex;
-
-    justify-content: center;
-
-    flex-wrap: wrap;
-
-    gap: 25px;
-
-    list-style: none;
-
-    li {
-        padding: 14px 22px;
-
-        border-radius: 40px;
-
-        background: #f8fafc;
-
-        color: #334155;
-
-        font-weight: 600;
-    }
-}
+/* ==========================================================================
+   Responsive Queries
+   ========================================================================== */
 
 @media (max-width: 1200px) {
-    .brands-grid {
-        grid-template-columns: repeat(3, 1fr);
+    .brands-split-container {
+        gap: 3.5rem;
+    }
+
+    .brands-header .main-heading {
+        font-size: 2.5rem;
+    }
+
+    .brands-grid .grid-cell {
+        height: 7.5rem;
+
+        .brand-logo {
+            max-height: 3rem;
+        }
     }
 }
 
-@media (max-width: 768px) {
-    .trusted-brands-section {
-        padding: 80px 0;
+@media (max-width: 992px) {
+    .trusted-brands-grid-section {
+        padding: 5.5rem 0;
     }
 
-    .brands-title {
-        font-size: 36px;
+    .brands-split-container {
+        grid-template-columns: 1fr;
+        gap: 3rem;
     }
 
-    .brands-description {
-        font-size: 16px;
+    .brands-header {
+        text-align: center;
 
-        margin-bottom: 45px;
+        .lead-subtitle {
+            margin: 0 auto;
+        }
+    }
+}
+
+@media (max-width: 576px) {
+    .trusted-brands-grid-section {
+        padding: 4rem 0;
+    }
+
+    .brands-header .main-heading {
+        font-size: 2rem;
     }
 
     .brands-grid {
         grid-template-columns: repeat(2, 1fr);
 
-        gap: 18px;
-    }
+        .grid-cell {
+            height: 6.5rem;
 
-    .brand-card {
-        padding: 25px 15px;
-    }
-
-    .brand-features {
-        justify-content: flex-start;
-
-        gap: 15px;
-
-        li {
-            width: 100%;
-
-            text-align: center;
+            .brand-logo {
+                max-height: 2.5rem;
+            }
         }
-    }
-}
-
-@media (max-width: 480px) {
-    .brands-grid {
-        grid-template-columns: 1fr;
     }
 }

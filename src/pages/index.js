@@ -1,14 +1,18 @@
+import CustomerTrust from "@/components/CustomerTrust";
+import FeaturedSolutions from "@/components/FeaturedSolutions";
+import Footer from "@/components/Footer";
 import Header from "@/components/Header";
 import Hero from "@/components/Hero";
 import IndustriesWeServe from "@/components/IndustriesWeServe";
 import ProductCategories from "@/components/ProductCategories";
+import ServicesSupport from "@/components/ServicesSupport";
 import TrustedBrands from "@/components/TrustedBrands";
 import WhyChooseUs from "@/components/WhyChooseUs";
 
 export default function Home() {
     return (
         <>
-            <Header />
+            {/* <Header /> */}
 
             <main className="home-page">
 
@@ -18,7 +22,9 @@ export default function Home() {
 <TrustedBrands />
 <ProductCategories />
 <WhyChooseUs />
-<IndustriesWeServe />
+<FeaturedSolutions />
+<ServicesSupport />
+<CustomerTrust />
                 {/* About Preview */}
                 {/* Product Categories */}
                 {/* Why Choose Us */}
@@ -26,7 +32,7 @@ export default function Home() {
                 {/* Testimonials */}
                 {/* CTA */}
                 {/* Footer */}
-
+{/* <Footer /> */}
             </main>
         </>
     );
