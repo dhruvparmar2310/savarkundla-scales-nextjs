@@ -1,80 +1,86 @@
 import { useEffect, useRef, useState } from 'react';
 import Head from 'next/head';
+import Image from 'next/image';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/dist/ScrollTrigger';
+import { Layers, ZoomIn, X, Tag, Store } from 'lucide-react';
+import { brands } from '../data/brands';
 
 if (typeof window !== 'undefined') {
     gsap.registerPlugin(ScrollTrigger);
 }
 
-const CATEGORIES = ['All', 'Showroom', 'Products', 'Installations', 'Manufacturing'];
-
-const GALLERY_ITEMS = [
+// Define your physical shop/showroom photos here
+const SHOP_GALLERY_ITEMS = [
     {
-        id: 'g1',
-        title: 'Main Showroom Display',
+        id: 'shop-1',
+        brandSlug: 'our-shop',
+        brandName: 'Showroom & Store',
+        title: 'Main Showroom Display Counter',
         category: 'Showroom',
-        aspect: 'tall', // Controls masonry vertical height
-        caption: 'Inside our Siddiamber Bazar display center showcasing retail & commercial scales.',
-    },
-    {
-        id: 'g2',
-        title: 'Industrial Heavy Platform Scale',
-        category: 'Products',
-        aspect: 'wide',
-        caption: 'Heavy-duty steel platform scale built for warehouse operations.',
-    },
-    {
-        id: 'g3',
-        title: 'Factory Installation Site',
-        category: 'Installations',
-        aspect: 'square',
-        caption: 'On-site installation and calibration of a 2-Ton platform scale.',
-    },
-    {
-        id: 'g4',
-        title: 'Precision Balance Assembly',
-        category: 'Manufacturing',
+        image: '/images/shop/main-showroom.png', // Update with your actual image path
         aspect: 'tall',
-        caption: 'Meticulous assembly and sensor calibration for micro-gram balances.',
+        caption: 'Inside our primary retail showroom showcasing digital platform and bench scales.'
     },
     {
-        id: 'g5',
-        title: 'Retail POS Scale Setup',
-        category: 'Showroom',
-        aspect: 'square',
-        caption: 'Dual-display electronic billing scale on demonstration.',
-    },
-    {
-        id: 'g6',
-        title: 'Crane Scale Load Testing',
+        id: 'shop-2',
+        brandSlug: 'our-shop',
+        brandName: 'Showroom & Store',
+        title: 'Live Scale Demonstration Area',
         category: 'Installations',
+        image: '/images/shop/inner-1.webp', // Update with your actual image path
         aspect: 'wide',
-        caption: 'Testing wireless suspension crane scales under max capacity.',
+        caption: 'Customer testing zone featuring high-precision legal metrology verified instruments.'
     },
     {
-        id: 'g7',
-        title: 'Custom Stainless Steel Scale',
-        category: 'Products',
-        aspect: 'tall',
-        caption: 'IP68 waterproof washdown scale engineered for food processing plants.',
+        id: 'shop-2',
+        brandSlug: 'our-shop',
+        brandName: 'Showroom & Store',
+        title: 'Live Scale Demonstration Area',
+        category: 'Installations',
+        image: '/images/shop/inner-2.webp', // Update with your actual image path
+        aspect: 'wide',
+        caption: 'Customer testing zone featuring high-precision legal metrology verified instruments.'
     },
     {
-        id: 'g8',
-        title: 'Quality Check & Calibration',
-        category: 'Manufacturing',
-        aspect: 'square',
-        caption: 'Every unit undergoes multi-point testing prior to delivery.',
-    },
+        id: 'shop-2',
+        brandSlug: 'our-shop',
+        brandName: 'Showroom & Store',
+        title: 'Live Scale Demonstration Area',
+        category: 'Installations',
+        image: '/images/shop/inner-3.webp', // Update with your actual image path
+        aspect: 'wide',
+        caption: 'Customer testing zone featuring high-precision legal metrology verified instruments.'
+    }
 ];
 
-export default function Gallery() {
+export default function GalleryPage () {
     const heroRef = useRef(null);
     const filterRef = useRef(null);
     const gridRef = useRef(null);
 
-    const [activeCategory, setActiveCategory] = useState('All');
+    const [activeBrandSlug, setActiveBrandSlug] = useState('all');
     const [selectedItem, setSelectedItem] = useState(null);
+
+    // Combine brand items and custom shop items into one unified dataset
+    const brandGalleryItems = brands.flatMap((brand) =>
+        brand.products.map((prod, idx) => ({
+            id: `${brand.slug}-${idx}`,
+            brandSlug: brand.slug,
+            brandName: brand.name,
+            title: prod.name,
+            category: brand.categories[0] || 'Industrial Scale',
+            image: prod.image,
+            aspect: idx % 3 === 0 ? 'tall' : idx % 2 === 0 ? 'wide' : 'square',
+            caption: `${prod.name} manufactured under strict quality standards by ${brand.name}. Built for high accuracy and heavy-duty deployment.`
+        }))
+    );
+
+    const allGalleryItems = [...SHOP_GALLERY_ITEMS, ...brandGalleryItems];
+
+    const filteredItems = activeBrandSlug === 'all'
+        ? allGalleryItems
+        : allGalleryItems.filter(item => item.brandSlug === activeBrandSlug);
 
     // Entrance animations
     useEffect(() => {
@@ -86,7 +92,7 @@ export default function Gallery() {
             );
 
             gsap.fromTo(
-                '.category-pills',
+                '.brand-filter-bar',
                 { y: 20, opacity: 0 },
                 {
                     y: 0,
@@ -104,62 +110,72 @@ export default function Gallery() {
         return () => ctx.revert();
     }, []);
 
-    // Re-animate masonry items on category filter change
+    // Re-animate items on filter change
     useEffect(() => {
         if (!gridRef.current) return;
-
         const items = gridRef.current.querySelectorAll('.gallery-card');
         if (items.length > 0) {
             gsap.fromTo(
                 items,
                 { y: 30, opacity: 0, scale: 0.96 },
-                { y: 0, opacity: 1, scale: 1, duration: 0.5, stagger: 0.08, ease: 'power2.out' }
+                { y: 0, opacity: 1, scale: 1, duration: 0.5, stagger: 0.06, ease: 'power2.out' }
             );
         }
-    }, [activeCategory]);
-
-    const filteredItems = GALLERY_ITEMS.filter(
-        (item) => activeCategory === 'All' || item.category === activeCategory
-    );
+    }, [activeBrandSlug]);
 
     return (
         <>
             <Head>
-                <title>Gallery | Savarkundla Scales</title>
+                <title>Visual Gallery & Showroom Showcase | Savarkundla Scales</title>
                 <meta
                     name="description"
-                    content="Explore images of our showroom, high-precision products, and industrial installations."
+                    content="Explore high-resolution images of our physical store, showroom, and verified industrial weighing instruments."
                 />
             </Head>
 
-            <main className="gallery-page">
+            <main className="modern-gallery-page">
                 {/* ---------- HERO SECTION ---------- */}
-                <section ref={heroRef} className="gallery-hero">
-                    <div className="container">
-                        <div className="gallery-hero-content">
-                            <span className="badge gallery-hero-animate">Visual Showcase</span>
-                            <h1 className="gallery-hero-title gallery-hero-animate">
-                                Precision in Action: <br />
-                                <strong>Our Gallery</strong>
-                            </h1>
-                            <p className="gallery-hero-subtitle gallery-hero-animate">
-                                Take a look behind the scenes at our Siddiamber Bazar showroom, manufacturing quality checks, and real-world industrial installations.
-                            </p>
+                <section ref={heroRef} className="gallery-hero-section">
+                    <div className="hero-glow" />
+                    <div className="container hero-container">
+                        <div className="badge gallery-hero-animate">
+                            <Layers size={14} />
+                            <span>Visual Archive & Storefront</span>
                         </div>
+                        <h1 className="hero-title gallery-hero-animate">
+                            Precision Engineering & Showroom: <br />
+                            <span className="text-gradient">Our Visual Gallery</span>
+                        </h1>
+                        <p className="hero-subtitle gallery-hero-animate">
+                            Browse through real glimpses of our retail storefront, customer display center, and authorized manufacturer collections.
+                        </p>
                     </div>
                 </section>
 
-                {/* ---------- FILTER SECTION ---------- */}
-                <section ref={filterRef} className="filter-section">
+                {/* ---------- FILTER TABS (Includes Shop & Brands) ---------- */}
+                <section ref={filterRef} className="filter-nav-section">
                     <div className="container">
-                        <div className="category-pills">
-                            {CATEGORIES.map((cat, idx) => (
+                        <div className="brand-filter-bar">
+                            <button
+                                className={`brand-filter-btn ${activeBrandSlug === 'all' ? 'active' : ''}`}
+                                onClick={() => setActiveBrandSlug('all')}
+                            >
+                                All Photos ({allGalleryItems.length})
+                            </button>
+                            <button
+                                className={`brand-filter-btn ${activeBrandSlug === 'our-shop' ? 'active' : ''}`}
+                                onClick={() => setActiveBrandSlug('our-shop')}
+                            >
+                                <Store size={14} style={{ display: 'inline', marginRight: '6px' }} />
+                                Our Shop & Showroom
+                            </button>
+                            {brands.map((brand) => (
                                 <button
-                                    key={idx}
-                                    className={`pill-btn ${activeCategory === cat ? 'active' : ''}`}
-                                    onClick={() => setActiveCategory(cat)}
+                                    key={brand.slug}
+                                    className={`brand-filter-btn ${activeBrandSlug === brand.slug ? 'active' : ''}`}
+                                    onClick={() => setActiveBrandSlug(brand.slug)}
                                 >
-                                    {cat}
+                                    {brand.name}
                                 </button>
                             ))}
                         </div>
@@ -167,9 +183,9 @@ export default function Gallery() {
                 </section>
 
                 {/* ---------- MASONRY GRID SECTION ---------- */}
-                <section className="gallery-grid-section">
+                <section className="gallery-showcase-section">
                     <div className="container">
-                        <div ref={gridRef} className="masonry-grid">
+                        <div ref={gridRef} className="modern-masonry-grid">
                             {filteredItems.map((item) => (
                                 <div
                                     key={item.id}
@@ -177,21 +193,33 @@ export default function Gallery() {
                                     onClick={() => setSelectedItem(item)}
                                 >
                                     <div className="gallery-card-inner">
-                                        <div className="image-placeholder">
-                                            <span className="placeholder-tag">{item.category}</span>
+                                        <div className="image-wrapper">
+                                            <Image
+                                                src={item.image}
+                                                alt={item.title}
+                                                width={500}
+                                                height={400}
+                                                className="grid-img"
+                                                onError={(e) => {
+                                                    e.currentTarget.style.display = 'none';
+                                                }}
+                                            />
+                                            {/* <div className="image-fallback-pattern">
+                                                <Tag size={28} />
+                                                <span>{item.brandName}</span>
+                                            </div> */}
                                         </div>
+
                                         <div className="gallery-card-overlay">
-                                            <span className="card-cat">{item.category}</span>
+                                            <div className="overlay-meta">
+                                                <span className="brand-pill">{item.brandName}</span>
+                                                <span className="category-pill">{item.category}</span>
+                                            </div>
                                             <h3 className="card-title">{item.title}</h3>
-                                            <span className="view-btn">
-                                                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
-                                                    <circle cx="11" cy="11" r="8" />
-                                                    <line x1="21" y1="21" x2="16.65" y2="16.65" />
-                                                    <line x1="11" y1="8" x2="11" y2="14" />
-                                                    <line x1="8" y1="11" x2="14" y2="11" />
-                                                </svg>
-                                                Zoom
-                                            </span>
+                                            <div className="zoom-action">
+                                                <ZoomIn size={16} />
+                                                <span>View Details</span>
+                                            </div>
                                         </div>
                                     </div>
                                 </div>
@@ -202,20 +230,46 @@ export default function Gallery() {
 
                 {/* ---------- LIGHTBOX MODAL ---------- */}
                 {selectedItem && (
-                    <div className="lightbox-backdrop" onClick={() => setSelectedItem(null)}>
-                        <div className="lightbox-container" onClick={(e) => e.stopPropagation()}>
-                            <button className="lightbox-close" onClick={() => setSelectedItem(null)}>
-                                ✕
+                    <div className="modern-lightbox-backdrop" onClick={() => setSelectedItem(null)}>
+                        <div className="modern-lightbox-box" onClick={(e) => e.stopPropagation()}>
+                            <button className="lightbox-close-btn" onClick={() => setSelectedItem(null)}>
+                                <X size={18} />
                             </button>
-                            <div className="lightbox-image-wrap">
-                                <div className="lightbox-placeholder">
-                                    <span>{selectedItem.category}</span>
+
+                            <div className="lightbox-media-side">
+                                <Image
+                                    src={selectedItem.image}
+                                    alt={selectedItem.title}
+                                    width={700}
+                                    height={550}
+                                    className="lightbox-main-img"
+                                    onError={(e) => {
+                                        e.currentTarget.style.display = 'none';
+                                    }}
+                                />
+                                <div className="lightbox-fallback-bg">
+                                    <span>{selectedItem.brandName}</span>
                                 </div>
                             </div>
-                            <div className="lightbox-caption">
-                                <span className="lightbox-badge">{selectedItem.category}</span>
+
+                            <div className="lightbox-content-side">
+                                <div className="lightbox-tags">
+                                    <span className="l-brand">{selectedItem.brandName}</span>
+                                    <span className="l-cat">{selectedItem.category}</span>
+                                </div>
                                 <h2>{selectedItem.title}</h2>
                                 <p>{selectedItem.caption}</p>
+
+                                <div className="lightbox-specs-box">
+                                    <div className="spec-row">
+                                        <span>Display Location</span>
+                                        <strong>Main Business Center</strong>
+                                    </div>
+                                    <div className="spec-row">
+                                        <span>Status</span>
+                                        <strong>Available for Inspection</strong>
+                                    </div>
+                                </div>
                             </div>
                         </div>
                     </div>

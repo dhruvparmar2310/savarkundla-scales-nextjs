@@ -5,13 +5,16 @@ import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/dist/ScrollTrigger';
 import { 
   ShieldCheck, 
-  Cpu, 
-  Compass, 
-  Award, 
-  CheckCircle2, 
-  ArrowUpRight, 
-  Sparkles,
-  ChevronRight
+  Wrench,
+  Scale,
+  Building2,
+  ChevronRight,
+  MapPin,
+  PhoneCall,
+  Briefcase,
+  UserCheck,
+  Users,
+  FileCheck
 } from 'lucide-react';
 
 if (typeof window !== 'undefined') {
@@ -19,38 +22,35 @@ if (typeof window !== 'undefined') {
 }
 
 const STATS = [
-  { value: 30, suffix: '+', label: 'Years of Precision Engineering' },
-  { value: 15, suffix: 'K+', label: 'Deployments Across India' },
-  { value: 600, suffix: '+', label: 'Certified Product Variants' },
-  { value: 99.9, suffix: '%', label: 'Calibration Standard Met' },
+  { value: 30, suffix: '+', label: 'Years of Metrology Excellence' },
+  { value: 15, suffix: 'K+', label: 'Verified Commercial Deployments' },
+  { value: 600, suffix: '+', label: 'Certified Weighing Variants' },
+  { value: 100, suffix: '%', label: 'Legal Metrology Compliance' },
 ];
 
-const VALUES = [
+const EXPERTISE_AREAS = [
   {
-    number: '01',
-    icon: Cpu,
-    title: 'Micron-Level Precision',
-    description: 'Every system integrates high-stability strain gauge load cells and ultra-responsive micro-controllers calibrated strictly to Legal Metrology standards.',
+    icon: Scale,
+    title: 'Electronic & Table Top Balances',
+    description: 'High-sensitivity digital micro-balances and dual-display retail counters built for precise commercial trading and grocery stores.',
   },
   {
-    number: '02',
-    icon: ShieldCheck,
-    title: 'Industrial Heavy Build',
-    description: 'Engineered with IP-rated rugged enclosures to withstand continuous, corrosive factory floors, dusty agricultural hubs, and high-volume logistics yards.',
+    icon: Wrench,
+    title: 'Heavy Industrial Platform Scales',
+    description: 'Rugged structural steel platforms and heavy load-cell systems engineered for continuous factory-floor manufacturing and warehouse logistics.',
   },
   {
-    number: '03',
-    icon: Compass,
-    title: 'Uncompromised Support',
-    description: 'We partner with you for the long haul—offering certified stamping, rapid on-site calibration, and immediate technical field support.',
+    icon: Building2,
+    title: 'Weighbridges & Custom Systems',
+    description: 'Heavy-capacity axle load and truck weighing terminals designed for seamless freight yards, agricultural mandis, and industrial complexes.',
   },
 ];
 
 const MILESTONES = [
-  { year: '1995', title: 'Foundational Era', desc: 'Pioneered regional mechanical weighing systems in Siddiamber Bazar, Hyderabad.' },
-  { year: '2008', title: 'Digital Revolution', desc: 'Introduced high-accuracy electronic indicators and laboratory micro-balances.' },
-  { year: '2018', title: 'Industrial Heavyweights', desc: 'Expanded into heavy-capacity weighbridges, platform scales, and custom automated lines.' },
-  { year: 'Present', title: 'Smart Metrology', desc: 'Integrating cloud sync, POS billing integrations, and IoT diagnostic capabilities into next-gen weighing platforms.' },
+  { year: '1995', title: 'Foundational Roots', desc: 'Established in Siddiamber Bazar, Hyderabad, specializing in robust mechanical weighing instruments.' },
+  { year: '2008', title: 'Digital Transformation', desc: 'Pioneered micro-controller digital indicators, high-resolution load cells, and electronic laboratory scales.' },
+  { year: '2018', title: 'Heavy Industrial Scale-Up', desc: 'Expanded product lines into heavy-duty platform scales, crane scales, and customized automation weighing bays.' },
+  { year: 'Present', title: 'Smart Metrology Era', desc: 'Integrating IoT diagnostic capabilities, thermal bill-printing integration, and cloud-synced inventory tracking.' },
 ];
 
 export default function AboutUs() {
@@ -58,20 +58,20 @@ export default function AboutUs() {
   const heroRef = useRef(null);
   const statsRef = useRef(null);
   const storyRef = useRef(null);
-  const valuesRef = useRef(null);
+  const expertiseRef = useRef(null);
   const timelineRef = useRef(null);
 
   useEffect(() => {
     const ctx = gsap.context(() => {
-      // ---------------- HERO TEXT ANIMATIONS ----------------
+      // ---------------- HERO ENTRANCE ----------------
       const heroTl = gsap.timeline({ defaults: { ease: 'power4.out', duration: 1.2 } });
       heroTl
-        .fromTo('.hero-badge-wrap', { opacity: 0, y: 15 }, { opacity: 1, y: 0, delay: 0.1 })
-        .fromTo('.reveal-text', { y: '110%' }, { y: '0%', stagger: 0.12 }, '-=0.8')
-        .fromTo('.hero-subtitle', { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 0.8 }, '-=0.6')
-        .fromTo('.hero-cta-group', { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 0.8 }, '-=0.6');
+        .fromTo('.hero-badge-wrap', { opacity: 0, y: 20 }, { opacity: 1, y: 0, delay: 0.1 })
+        .fromTo('.hero-title-anim', { y: 60, opacity: 0 }, { y: 0, opacity: 1, stagger: 0.15 }, '-=0.8')
+        .fromTo('.hero-subtitle-anim', { opacity: 0, y: 25 }, { opacity: 1, y: 0, duration: 0.9 }, '-=0.7')
+        .fromTo('.hero-cta-anim', { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 0.8 }, '-=0.6');
 
-      // ---------------- STATS COUNTER & CARDS ----------------
+      // ---------------- STATS COUNTER ----------------
       STATS.forEach((stat, idx) => {
         const obj = { val: 0 };
         const el = document.getElementById(`stat-val-${idx}`);
@@ -97,7 +97,7 @@ export default function AboutUs() {
       });
 
       gsap.fromTo(
-        '.premium-stat-card',
+        '.about-stat-card',
         { y: 40, opacity: 0 },
         {
           y: 0,
@@ -114,12 +114,13 @@ export default function AboutUs() {
 
       // ---------------- STORY REVEAL ----------------
       gsap.fromTo(
-        '.story-mask-text',
-        { y: '100%' },
+        '.story-anim-item',
+        { opacity: 0, y: 40 },
         {
-          y: '0%',
-          duration: 1,
-          stagger: 0.15,
+          opacity: 1,
+          y: 0,
+          duration: 0.9,
+          stagger: 0.2,
           ease: 'power3.out',
           scrollTrigger: {
             trigger: storyRef.current,
@@ -128,25 +129,9 @@ export default function AboutUs() {
         }
       );
 
+      // ---------------- EXPERTISE CARDS ----------------
       gsap.fromTo(
-        '.story-fade-in',
-        { opacity: 0, y: 30 },
-        {
-          opacity: 1,
-          y: 0,
-          duration: 0.8,
-          stagger: 0.1,
-          ease: 'power2.out',
-          scrollTrigger: {
-            trigger: storyRef.current,
-            start: 'top 70%',
-          },
-        }
-      );
-
-      // ---------------- VALUES CARDS ----------------
-      gsap.fromTo(
-        '.premium-value-card',
+        '.expertise-card',
         { y: 50, opacity: 0 },
         {
           y: 0,
@@ -155,7 +140,7 @@ export default function AboutUs() {
           stagger: 0.15,
           ease: 'power3.out',
           scrollTrigger: {
-            trigger: valuesRef.current,
+            trigger: expertiseRef.current,
             start: 'top 80%',
           },
         }
@@ -163,7 +148,7 @@ export default function AboutUs() {
 
       // ---------------- TIMELINE CARDS ----------------
       gsap.fromTo(
-        '.premium-timeline-card',
+        '.timeline-card',
         { y: 40, opacity: 0 },
         {
           y: 0,
@@ -185,91 +170,65 @@ export default function AboutUs() {
   return (
     <>
       <Head>
-        <title>About Us | Savarkundla Scales - Precision Engineering Metrology</title>
+        <title>About Us | Savarkundla Scales - Precision Metrology in Hyderabad</title>
         <meta
           name="description"
-          content="Learn about Savarkundla Scales - 30+ years of leaders in industrial measurement tools and precision scales."
+          content="Discover Savarkundla Scales in Siddiamber Bazar, Hyderabad. Over 30 years of excellence in manufacturing and distributing certified industrial scales, electronic balances, and weighbridges."
         />
       </Head>
 
-      <main ref={pageRef} className="premium-about-page">
+      <main ref={pageRef} className="modern-about-page">
 
         {/* =================================================================
-           2. STORY SECTION
+           1. HERO SECTION (DARK METROLOGY THEME)
            ================================================================= */}
-        <section ref={storyRef} className="story-section">
-          <div className="container story-grid">
-            <div className="story-media-wrap story-fade-in">
-              <div className="metallic-card-container">
-                <div className="card-ambient-glow" />
-                <div className="blueprint-circle ring-1" />
-                <div className="blueprint-circle ring-2" />
-                <span className="certified-watermark">GOVT. STAMPED & CERTIFIED</span>
-                
-                <div className="floating-trust-card">
-                  <Award size={24} className="trust-icon" />
-                  <div className="trust-text">
-                    <strong>Legal Metrology Certified</strong>
-                    <span>Full Calibration Compliance</span>
-                  </div>
-                </div>
+        <section ref={heroRef} className="about-hero-section">
+          <div className="hero-bg-glow" />
+          <div className="hero-grid-overlay" />
+
+          <div className="container hero-container">
+            <div className="hero-badge-wrap">
+              <div className="metrology-badge">
+                <ShieldCheck size={16} />
+                <span>Government Stamped & Authorized Dealers</span>
               </div>
             </div>
 
-            <div className="story-content-wrap">
-              <span className="eyebrow-tag story-fade-in">OUR HERITAGE & MISSION</span>
-              
-              <h2 className="story-heading">
-                <div className="mask-line">
-                  <span className="story-mask-text">Bridging Craftsmanship</span>
-                </div>
-                <div className="mask-line">
-                  <span className="story-mask-text text-accent">With Modern Metrology</span>
-                </div>
-              </h2>
+            <h1 className="hero-title-anim">
+              Three Decades of Unwavering <br />
+              <span className="text-gradient">Precision Measurement.</span>
+            </h1>
 
-              <p className="story-body story-fade-in">
-                Based out of Siddiamber Bazar, Hyderabad, <strong>Savarkundla Scales</strong> was founded on an absolute commitment: eliminating measurement variance across trade and industry. Over three decades, we have evolved into a complete partner for commercial, laboratory, and heavy industrial scale tech.
-              </p>
-              
-              <p className="story-body story-fade-in">
-                From micro-gram precision diamond balances to 100-ton industrial weighbridges, every piece of equipment undergoes strict multi-stage calibration before field deployment.
-              </p>
+            <p className="hero-subtitle-anim">
+              Headquartered in the commercial heart of Siddiamber Bazar, Hyderabad, <strong>Savarkundla Scales</strong> is a premier name in industrial weighing technology, laboratory micro-balances, and legal metrology certified instruments.
+            </p>
 
-              <div className="key-pillars-list story-fade-in">
-                <div className="pillar-row">
-                  <CheckCircle2 size={18} className="pillar-icon" />
-                  <span>Government Stamping & On-site Calibration</span>
-                </div>
-                <div className="pillar-row">
-                  <CheckCircle2 size={18} className="pillar-icon" />
-                  <span>Heavy-Duty Industrial Grade Load Cells</span>
-                </div>
-                <div className="pillar-row">
-                  <CheckCircle2 size={18} className="pillar-icon" />
-                  <span>ERP & POS Direct Software Integration</span>
-                </div>
-              </div>
+            <div className="hero-cta-anim hero-actions">
+              <Link href="/contact" className="primary-btn-glow">
+                <span>Connect with Our Engineers</span>
+                <ChevronRight size={18} />
+              </Link>
+              <Link href="/products" className="secondary-btn-glass">
+                <span>Browse Product Catalog</span>
+              </Link>
             </div>
           </div>
         </section>
 
         {/* =================================================================
-           3. TIMELINE SECTION
+           2. METRICS STATS COUNTER BAR
            ================================================================= */}
-        <section ref={timelineRef} className="timeline-section">
+        <section ref={statsRef} className="stats-bar-section">
           <div className="container">
-            <div className="section-head center">
-              <span className="eyebrow-tag">HERITAGE TIMELINE</span>
-              <h2 className="section-title">Milestones That Defined Us</h2>
-            </div>
-
-            <div className="timeline-grid">
-              {MILESTONES.map((item, idx) => (
-                <div key={idx} className="premium-timeline-card">
-                  <div className="timeline-badge">{item.year}</div>
-                  <h3 className="timeline-card-title">{item.title}</h3>
-                  <p className="timeline-card-desc">{item.desc}</p>
+            <div className="stats-grid">
+              {STATS.map((stat, idx) => (
+                <div key={idx} className="about-stat-card">
+                  <div className="stat-glow" />
+                  <div className="stat-number-wrap">
+                    <span id={`stat-val-${idx}`} className="stat-val">0</span>
+                    <span className="stat-suffix">{stat.suffix}</span>
+                  </div>
+                  <p className="stat-label">{stat.label}</p>
                 </div>
               ))}
             </div>
@@ -277,28 +236,117 @@ export default function AboutUs() {
         </section>
 
         {/* =================================================================
-           4. VALUES SECTION
+           3. HERITAGE & STORY SECTION
            ================================================================= */}
-        <section ref={valuesRef} className="values-section">
-          <div className="container">
-            <div className="section-head center">
-              <span className="eyebrow-tag">CORE VALUES</span>
-              <h2 className="section-title">Engineered for absolute accuracy</h2>
+        <section ref={storyRef} className="heritage-section">
+          <div className="container heritage-grid">
+            <div className="heritage-content story-anim-item">
+              <span className="section-eyebrow">ESTABLISHED HERITAGE</span>
+              <h2>Rooted in Siddiamber Bazar, Trusted Across India</h2>
+              <p>
+                Founded with a singular vision to eradicate commercial measurement variance, Savarkundla Scales has grown from a regional trading hub into a trusted institutional supplier for commercial stores, agricultural mandis, and heavy manufacturing plants.
+              </p>
+              <p>
+                Every weighing scale, load cell indicator, and platform system we distribute adheres strictly to the guidelines of the <strong>Legal Metrology Department</strong>, guaranteeing absolute transactional integrity and precision accuracy.
+              </p>
+
+              <div className="heritage-meta-box">
+                <div className="meta-row">
+                  <MapPin size={20} className="meta-icon" />
+                  <div>
+                    <strong>Primary Hub:</strong>
+                    <span>Siddiamber Bazar Main Road, Hyderabad - 500012</span>
+                  </div>
+                </div>
+                <div className="meta-row">
+                  <PhoneCall size={20} className="meta-icon" />
+                  <div>
+                    <strong>Direct Consultation:</strong>
+                    <span>Expert On-Site Calibration & Stamping Support Available</span>
+                  </div>
+                </div>
+              </div>
             </div>
 
-            <div className="values-grid">
-              {VALUES.map((val, i) => {
-                const IconComponent = val.icon;
-                return (
-                  <div key={i} className="premium-value-card">
-                    <div className="card-top">
-                      <span className="val-index">{val.number}</span>
-                      <div className="icon-badge">
-                        <IconComponent size={20} />
-                      </div>
+            {/* UPDATED MOCKUP CARD WITH BASIC INFORMATION */}
+            <div className="heritage-visual story-anim-item">
+              <div className="engineering-card-mockup">
+                <div className="mockup-header">
+                  <div className="dot red" />
+                  <div className="dot yellow" />
+                  <div className="dot green" />
+                  <span className="mockup-title">basic_firm_information.profile</span>
+                </div>
+                <div className="mockup-body">
+                  
+                  <div className="info-row">
+                    <div className="info-label-group">
+                      <Briefcase size={16} />
+                      <span>Nature of Business</span>
                     </div>
-                    <h3 className="val-title">{val.title}</h3>
-                    <p className="val-desc">{val.description}</p>
+                    <span className="info-value">Trader - Retailer</span>
+                  </div>
+
+                  <div className="info-row">
+                    <div className="info-label-group">
+                      <Scale size={16} />
+                      <span>Additional Business</span>
+                    </div>
+                    <span className="info-value list-text">Retail & Wholesale Business</span>
+                  </div>
+
+                  <div className="info-row">
+                    <div className="info-label-group">
+                      <UserCheck size={16} />
+                      <span>Company CEO</span>
+                    </div>
+                    <span className="info-value">Sanjay Parmar</span>
+                  </div>
+
+                  <div className="info-row">
+                    <div className="info-label-group">
+                      <Users size={16} />
+                      <span>Total Employees</span>
+                    </div>
+                    <span className="info-value">Upto 10 People</span>
+                  </div>
+
+                  <div className="info-row">
+                    <div className="info-label-group">
+                      <FileCheck size={16} />
+                      <span>Legal Status / GST</span>
+                    </div>
+                    <span className="info-value">Proprietorship (Reg. 2017)</span>
+                  </div>
+
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        {/* =================================================================
+           4. CORE EXPERTISE SOLUTIONS
+           ================================================================= */}
+        <section ref={expertiseRef} className="expertise-section">
+          <div className="container">
+            <div className="section-header-center">
+              <span className="section-eyebrow">WHAT WE DELIVER</span>
+              <h2>Comprehensive Weighing Ecosystems</h2>
+              <p>Engineered for high-volume trade, delicate laboratory analysis, and rugged industrial environments.</p>
+            </div>
+
+            <div className="expertise-grid">
+              {EXPERTISE_AREAS.map((item, index) => {
+                const IconComponent = item.icon;
+                return (
+                  <div key={index} className="expertise-card">
+                    <div className="card-top-icon">
+                      <IconComponent size={24} />
+                    </div>
+                    <h3>{item.title}</h3>
+                    <p>{item.description}</p>
+                    <div className="card-bottom-accent" />
                   </div>
                 );
               })}
@@ -307,23 +355,48 @@ export default function AboutUs() {
         </section>
 
         {/* =================================================================
-           5. CTA BANNER
+           5. TIMELINE SECTION
            ================================================================= */}
-        <section className="cta-section">
+        <section ref={timelineRef} className="timeline-section-alt">
           <div className="container">
-            <div className="cta-glass-banner">
-              <div className="cta-glow-bg" />
-              <div className="cta-text">
-                <h2>Require a Custom Weighing Solution?</h2>
-                <p>Talk to our metrology engineers for custom capacity engineering, ERP integration, or bulk orders.</p>
-              </div>
-              <Link href="/contact" className="btn-glow-primary">
-                <span>Get Tailored Quote</span>
-                <ChevronRight size={16} />
-              </Link>
+            <div className="section-header-center">
+              <span className="section-eyebrow">GROWTH TRAJECTORY</span>
+              <h2>Milestones That Shaped Our Legacy</h2>
+            </div>
+
+            <div className="timeline-grid-alt">
+              {MILESTONES.map((item, idx) => (
+                <div key={idx} className="timeline-card">
+                  <div className="year-pill">{item.year}</div>
+                  <h3>{item.title}</h3>
+                  <p>{item.desc}</p>
+                </div>
+              ))}
             </div>
           </div>
         </section>
+
+        {/* =================================================================
+           6. CALL TO ACTION BANNER
+           ================================================================= */}
+        <section className="about-cta-section">
+          <div className="container">
+            <div className="cta-banner-card">
+              <div className="banner-glow" />
+              <div className="banner-content">
+                <h2>Looking for Certified Scales or Custom Calibration?</h2>
+                <p>Speak with our senior metrology specialists today for product inquiries, bulk orders, or annual maintenance contracts.</p>
+              </div>
+              <div className="banner-actions">
+                <Link href="/contact" className="primary-btn-glow">
+                  <span>Get in Touch</span>
+                  <ChevronRight size={18} />
+                </Link>
+              </div>
+            </div>
+          </div>
+        </section>
+
       </main>
     </>
   );

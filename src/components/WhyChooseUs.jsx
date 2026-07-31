@@ -7,264 +7,139 @@ if (typeof window !== 'undefined') {
   gsap.registerPlugin(ScrollTrigger);
 }
 
-const FEATURES = [
+const OFFER_CARDS = [
   {
-    number: '01',
+    icon: (
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+        <path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6" />
+      </svg>
+    ),
     title: 'Precision You Can Trust',
-    description:
-      'Accurate weighing solutions designed to deliver dependable results across everyday commercial and industrial applications.',
+    description: 'Accurate weighing solutions engineered to deliver dependable results across everyday commercial and intense industrial setups.',
+    highlight: '01',
   },
   {
-    number: '02',
+    icon: (
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+        <rect x="2" y="3" width="20" height="14" rx="2" ry="2" />
+        <line x1="8" y1="21" x2="16" y2="21" />
+        <line x1="12" y1="17" x2="12" y2="21" />
+      </svg>
+    ),
     title: 'Solutions for Every Scale',
-    description:
-      'From compact retail scales to heavy-duty industrial systems, we help you find the right equipment for your specific needs.',
+    description: 'From compact retail micro-scales to robust heavy-duty bridge systems, we match the ideal equipment to your exact workflow.',
+    highlight: '02',
   },
   {
-    number: '03',
-    title: 'Reliable Product Support',
-    description:
-      'Our relationship does not end after the sale. We help businesses choose, understand and maintain their weighing equipment.',
+    icon: (
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+        <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
+      </svg>
+    ),
+    title: 'End-to-End Product Support',
+    description: 'Our commitment extends far past purchase. We guide installation, calibration, and long-term preventive equipment maintenance.',
+    highlight: '03',
   },
 ];
 
 export default function WhyChooseUs() {
   const sectionRef = useRef(null);
-  const eyebrowRef = useRef(null);
-  const headingRef = useRef(null);
-  const descriptionRef = useRef(null);
-  const visualRef = useRef(null);
-  const featureRefs = useRef([]);
-  const counterRef = useRef(null);
-  const ringRef = useRef(null);
-  const cardFloatingRef = useRef(null);
-  const glowRef = useRef(null);
+  const headerRef = useRef(null);
+  const cardsRef = useRef([]);
 
   useEffect(() => {
     const section = sectionRef.current;
     if (!section) return;
 
     const ctx = gsap.context(() => {
-      // Main Entrance Timeline
-      const timeline = gsap.timeline({
-        scrollTrigger: {
-          trigger: section,
-          start: 'top 75%',
-          once: true,
-        },
-        defaults: { ease: 'power3.out' },
-      });
+      // Header Animation
+      gsap.fromTo(
+        headerRef.current.children,
+        { y: 40, opacity: 0 },
+        {
+          y: 0,
+          opacity: 1,
+          duration: 0.9,
+          stagger: 0.2,
+          ease: 'power3.out',
+          scrollTrigger: {
+            trigger: section,
+            start: 'top 75%',
+            once: true,
+          },
+        }
+      );
 
-      timeline
-        .fromTo(
-          eyebrowRef.current,
-          { y: 20, opacity: 0 },
-          { y: 0, opacity: 1, duration: 0.6 }
-        )
-        .fromTo(
-          headingRef.current,
-          { y: 40, opacity: 0 },
-          { y: 0, opacity: 1, duration: 0.8 },
-          '-=0.4'
-        )
-        .fromTo(
-          descriptionRef.current,
-          { y: 20, opacity: 0 },
-          { y: 0, opacity: 1, duration: 0.6 },
-          '-=0.5'
-        )
-        .fromTo(
-          featureRefs.current,
-          { x: -30, opacity: 0 },
-          { x: 0, opacity: 1, duration: 0.7, stagger: 0.15, ease: 'power4.out' },
-          '-=0.3'
-        )
-        .fromTo(
-          visualRef.current,
-          { scale: 0.85, opacity: 0, rotateX: -15 },
-          { scale: 1, opacity: 1, rotateX: 0, duration: 1.1, ease: 'power4.out' },
-          '-=0.8'
-        )
-        .fromTo(
-          cardFloatingRef.current,
-          { y: 30, opacity: 0, scale: 0.9 },
-          { y: 0, opacity: 1, scale: 1, duration: 0.6, ease: 'back.out(1.5)' },
-          '-=0.4'
-        );
-
-      // Stat Roll-Up
-      const counter = { value: 0 };
-      gsap.to(counter, {
-        value: 25,
-        duration: 2,
-        ease: 'power2.out',
-        scrollTrigger: {
-          trigger: section,
-          start: 'top 70%',
-          once: true,
-        },
-        onUpdate: () => {
-          if (counterRef.current) {
-            counterRef.current.textContent = Math.round(counter.value);
-          }
-        },
-      });
-
-      // Continuous Slow Rotation for Radar Ring
-      gsap.to(ringRef.current, {
-        rotate: 360,
-        duration: 25,
-        repeat: -1,
-        ease: 'none',
-      });
-
-      // Ambient Glow Pulse
-      gsap.to(glowRef.current, {
-        scale: 1.2,
-        opacity: 0.8,
-        duration: 4,
-        repeat: -1,
-        yoyo: true,
-        ease: 'sine.inOut',
-      });
+      // Cards Grid Entrance
+      gsap.fromTo(
+        cardsRef.current,
+        { y: 60, opacity: 0 },
+        {
+          y: 0,
+          opacity: 1,
+          duration: 0.9,
+          stagger: 0.2,
+          ease: 'power4.out',
+          scrollTrigger: {
+            trigger: section,
+            start: 'top 65%',
+            once: true,
+          },
+        }
+      );
     }, section);
 
     return () => ctx.revert();
   }, []);
 
-  /* Parallax 3D Tilt on Mouse Move */
-  useEffect(() => {
-    const section = sectionRef.current;
-    const visual = visualRef.current;
-    if (!section || !visual) return;
-
-    const handleMove = (e) => {
-      const rect = section.getBoundingClientRect();
-      const x = (e.clientX - rect.left) / rect.width - 0.5;
-      const y = (e.clientY - rect.top) / rect.height - 0.5;
-
-      gsap.to(visual, {
-        rotateY: x * 12,
-        rotateX: -y * 12,
-        duration: 0.8,
-        ease: 'power2.out',
-      });
-
-      gsap.to(cardFloatingRef.current, {
-        x: x * 20,
-        y: y * 20,
-        duration: 0.9,
-        ease: 'power2.out',
-      });
-    };
-
-    const handleLeave = () => {
-      gsap.to([visual, cardFloatingRef.current], {
-        rotateY: 0,
-        rotateX: 0,
-        x: 0,
-        y: 0,
-        duration: 0.8,
-        ease: 'power3.out',
-      });
-    };
-
-    section.addEventListener('mousemove', handleMove);
-    section.addEventListener('mouseleave', handleLeave);
-
-    return () => {
-      section.removeEventListener('mousemove', handleMove);
-      section.removeEventListener('mouseleave', handleLeave);
-    };
-  }, []);
-
   return (
-    <section ref={sectionRef} className="why-us-premium">
-      <div className="why-glow glow-top" />
-      <div className="why-glow glow-bottom" />
-      <div className="why-grid-overlay" />
+    <section ref={sectionRef} className="why-us-offer-section">
+      <div className="section-ambient-glow glow-top-left" />
+      <div className="section-ambient-glow glow-bottom-right" />
+      <div className="section-grid-pattern" />
 
       <div className="container">
-        <div className="why-layout">
-          {/* Left Side Content */}
-          <div className="why-content">
-            <div ref={eyebrowRef} className="why-badge">
-              <span className="badge-dot" />
-              <span>Why Savarkundla Scales</span>
-            </div>
-
-            <h2 ref={headingRef} className="why-heading">
-              We don&apos;t just sell <span>weighing scales.</span> <br />
-              We help businesses <span>weigh better.</span>
-            </h2>
-
-            <p ref={descriptionRef} className="why-description">
-              Choosing the right weighing equipment can make a real difference to your daily operations. We bring together trusted products, practical expertise and dependable support to help you make the right decision.
-            </p>
-
-            {/* Feature Cards List */}
-            <div className="why-features-list">
-              {FEATURES.map((feature, index) => (
-                <div
-                  key={feature.number}
-                  ref={(el) => (featureRefs.current[index] = el)}
-                  className="feature-card"
-                >
-                  <span className="feature-num">{feature.number}</span>
-                  <div className="feature-info">
-                    <h3>{feature.title}</h3>
-                    <p>{feature.description}</p>
-                  </div>
-                </div>
-              ))}
-            </div>
-
-            <Link href="/about" className="why-cta-btn">
-              <span>Discover our story</span>
-              <span className="btn-arrow">
-                <svg width="18" height="18" viewBox="0 0 24 24" fill="none">
-                  <path d="M5 12h14m0 0-6-6m6 6-6 6" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
-                </svg>
-              </span>
-            </Link>
+        {/* Section Header */}
+        <div ref={headerRef} className="offer-header">
+          <div className="offer-badge">
+            <span className="badge-dot" />
+            <span>Why Savarkundla Scales</span>
           </div>
+          <h2 className="offer-title">
+            What We <span>Offer</span>
+          </h2>
+          <p className="offer-subtitle">
+            Industry-leading engineering, unyielding measurement accuracy, and robust end-to-end support tailored for your enterprise growth.
+          </p>
+        </div>
 
-          {/* Right Side 3D Visual Stage */}
-          <div className="why-visual-stage">
-            <div ref={visualRef} className="visual-disk">
-              <div ref={glowRef} className="disk-ambient-glow" />
-              <div ref={ringRef} className="radar-ring" />
-              <div className="radar-ring-inner" />
-
-              <div className="counter-box">
-                <div className="counter-num-wrap">
-                  <span ref={counterRef}>0</span>
-                  <span className="plus-sign">+</span>
-                </div>
-                <span className="counter-label">Years of Industry Leadership</span>
+        {/* 3-Column Feature Cards Grid (Maakrupa Style Architecture) */}
+        <div className="offer-cards-grid">
+          {OFFER_CARDS.map((card, idx) => (
+            <div
+              key={card.highlight}
+              ref={(el) => (cardsRef.current[idx] = el)}
+              className="offer-card"
+            >
+              <div className="card-top-bar">
+                <div className="card-icon-box">{card.icon}</div>
+                <span className="card-number">{card.highlight}</span>
               </div>
-
-              <div className="precision-pill">
-                <span className="pill-dot" />
-                <span>Precision in Every Measurement</span>
+              <div className="card-body">
+                <h3>{card.title}</h3>
+                <p>{card.description}</p>
               </div>
-
-              <div className="crosshair-h" />
-              <div className="crosshair-v" />
+              <div className="card-bottom-action">
+                <Link href="/about" className="card-inline-link">
+                  <span>Learn More</span>
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none">
+                    <path d="M5 12h14m0 0-6-6m6 6-6 6" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
+                  </svg>
+                </Link>
+              </div>
+              <div className="card-glow-effect" />
             </div>
-
-            <div ref={cardFloatingRef} className="glass-floating-card">
-              <div className="check-icon">
-                <svg width="18" height="18" viewBox="0 0 24 24" fill="none">
-                  <path d="M20 6L9 17l-5-5" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" />
-                </svg>
-              </div>
-              <div>
-                <strong>Accuracy Matters</strong>
-                <p>Engineered for tough industrial standards</p>
-              </div>
-            </div>
-          </div>
+          ))}
         </div>
       </div>
     </section>

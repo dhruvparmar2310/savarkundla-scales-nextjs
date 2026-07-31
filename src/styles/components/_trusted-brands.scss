@@ -1,53 +1,124 @@
 /* ==========================================================================
-   Spacious Grid-Border Trusted Brands Section
+   Elite Dark Monolithic Maakrupa-Inspired Trusted Brands Section
    ========================================================================== */
 
-.trusted-brands-grid-section {
+   .trusted-brands-dark-section {
     position: relative;
-    padding: 7rem 0;
-    background-color: $secondary; // Navy/Dark background
-    color: $white;
+    overflow: hidden;
+    padding: 9rem 0;
+    background-color: #070b14; // Monolithic obsidian industrial theme background
+    color: #ffffff;
 
     .container {
-        max-width: 85rem; // 1360px
+        position: relative;
+        z-index: 2;
+        max-width: 84rem;
         margin: 0 auto;
         padding: 0 2rem;
     }
 }
 
+/* ---------------- Atmospheric Backlighting & Overlay ---------------- */
+.corner-glow {
+    position: absolute;
+    border-radius: 50%;
+    pointer-events: none;
+    filter: blur(140px);
+    z-index: 1;
+
+    &.glow-top-left {
+        width: 40rem;
+        height: 40rem;
+        top: -15rem;
+        left: -10rem;
+        background: radial-gradient(circle, rgba(56, 189, 248, 0.15) 0%, transparent 70%);
+    }
+
+    &.glow-bottom-right {
+        width: 45rem;
+        height: 45rem;
+        bottom: -15rem;
+        right: -10rem;
+        background: radial-gradient(circle, rgba(37, 99, 235, 0.12) 0%, transparent 70%);
+    }
+}
+
+.dark-grid-overlay {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    z-index: 1;
+    opacity: 0.08;
+    background-image: 
+        linear-gradient(rgba(255, 255, 255, 0.25) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255, 255, 255, 0.25) 1px, transparent 1px);
+    background-size: 3.5rem 3.5rem;
+}
+
 /* ---------------- Main Split Grid Layout ---------------- */
 .brands-split-container {
+    position: relative;
+    z-index: 2;
     display: grid;
-    grid-template-columns: 1fr 1.25fr;
+    grid-template-columns: 1fr 1.3fr;
     align-items: center;
     gap: 5rem;
 }
 
 /* ---------------- Left Header Column ---------------- */
 .brands-header {
-    .main-heading {
-        font-size: 3rem;
-        font-weight: 800;
-        line-height: 1.15;
-        letter-spacing: -0.03em;
-        color: $white;
+    .category-badge {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.6rem;
+        padding: 0.35rem 0.85rem;
+        border-radius: 2rem;
+        background: rgba(56, 189, 248, 0.08);
+        border: 1px solid rgba(56, 189, 248, 0.25);
         margin-bottom: 1.25rem;
 
         span {
-            color: $accent;
+            font-size: 0.75rem;
+            font-weight: 700;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+            color: #38bdf8;
+        }
+
+        .badge-dot {
+            width: 0.45rem;
+            height: 0.45rem;
+            border-radius: 50%;
+            background: #38bdf8;
+            box-shadow: 0 0 10px #38bdf8;
+        }
+    }
+
+    .main-heading {
+        font-size: clamp(2.5rem, 4vw, 3.5rem);
+        font-weight: 850;
+        line-height: 1.1;
+        letter-spacing: -0.03em;
+        color: #ffffff;
+        margin-bottom: 1.25rem;
+
+        span {
+            background: linear-gradient(135deg, #38bdf8 0%, #818cf8 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
         }
     }
 
     .lead-subtitle {
-        font-size: 1.0625rem;
-        line-height: 1.65;
-        color: rgba($white, 0.65);
+        font-size: 1.05rem;
+        line-height: 1.75;
+        color: rgba(255, 255, 255, 0.6);
         margin: 0;
-        max-width: 28rem;
+        max-width: 30rem;
     }
 }
 
-/* ---------------- Right Bordered Grid ---------------- */
+/* ---------------- Right Modern Bento Grid (Dark) ---------------- */
 .brands-grid-wrapper {
     position: relative;
 }
@@ -55,8 +126,7 @@
 .brands-grid {
     display: grid;
     grid-template-columns: repeat(3, 1fr);
-    border-top: 1px solid rgba($white, 0.12);
-    border-left: 1px solid rgba($white, 0.12);
+    gap: 1rem;
 
     .grid-cell {
         position: relative;
@@ -64,49 +134,52 @@
         align-items: center;
         justify-content: center;
         height: 8.5rem;
-        padding: 1.25rem;
+        padding: 1.5rem;
+        border-radius: 1rem;
+        background: rgba(255, 255, 255, 0.025);
+        border: 1px solid rgba(255, 255, 255, 0.07);
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+        backdrop-filter: blur(12px);
+        overflow: hidden;
+        transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+        isolation: isolate;
 
-        // Base right & bottom grid lines
-        border-right: 1px solid rgba($white, 0.12);
-        border-bottom: 1px solid rgba($white, 0.12);
-
-        background: rgba(255, 255, 255, 0.02);
-        transition: background $transition;
-
-        /* Complete 4-sided Hover Border Overlay */
-        &::after {
-            content: '';
+        /* Inner Soft Glow on Hover */
+        .cell-inner-glow {
             position: absolute;
-            inset: -1px;
-            border: 1px solid $accent;
+            inset: 0;
+            background: radial-gradient(circle at center, rgba(56, 189, 248, 0.08) 0%, transparent 70%);
             opacity: 0;
             pointer-events: none;
-            transition: opacity $transition;
-            z-index: 2;
+            transition: opacity 0.4s ease;
         }
 
-        /* Logo Image styling */
+        /* Logo Image styling optimized for dark theme */
         .brand-logo {
-            max-height: 7rem;
-            max-width: 85%;
+            max-height: 3.5rem;
+            max-width: 80%;
             width: auto;
             object-fit: contain;
 
-            /* Brightness balance for dark background */
-            filter: grayscale(80%);
-            transition: filter 0.35s ease, transform 0.35s ease;
+            filter: brightness(100%) grayscale(100%);
+            opacity: 0.9;
+            transition: filter 0.35s ease, opacity 0.35s ease, transform 0.35s ease;
         }
 
         /* Hover Interactions */
         &:hover {
-            background: rgba($white, 0.06);
+            transform: translateY(-5px);
+            border-color: rgba(56, 189, 248, 0.4);
+            background: rgba(255, 255, 255, 0.04);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.4);
 
-            &::after {
+            .cell-inner-glow {
                 opacity: 1;
             }
 
             .brand-logo {
-                filter: brightness(1) opacity(1);
+                filter: brightness(1) invert(0) grayscale(0%);
+                opacity: 1;
                 transform: scale(1.06);
             }
         }
@@ -122,22 +195,14 @@
         gap: 3.5rem;
     }
 
-    .brands-header .main-heading {
-        font-size: 2.5rem;
-    }
-
     .brands-grid .grid-cell {
         height: 7.5rem;
-
-        .brand-logo {
-            max-height: 3rem;
-        }
     }
 }
 
 @media (max-width: 992px) {
-    .trusted-brands-grid-section {
-        padding: 5.5rem 0;
+    .trusted-brands-dark-section {
+        padding: 6rem 0;
     }
 
     .brands-split-container {
@@ -155,22 +220,20 @@
 }
 
 @media (max-width: 576px) {
-    .trusted-brands-grid-section {
-        padding: 4rem 0;
-    }
-
-    .brands-header .main-heading {
-        font-size: 2rem;
+    .trusted-brands-dark-section {
+        padding: 4.5rem 0;
     }
 
     .brands-grid {
         grid-template-columns: repeat(2, 1fr);
+        gap: 0.75rem;
 
         .grid-cell {
             height: 6.5rem;
+            padding: 1rem;
 
             .brand-logo {
-                max-height: 2.5rem;
+                max-height: 2.75rem;
             }
         }
     }

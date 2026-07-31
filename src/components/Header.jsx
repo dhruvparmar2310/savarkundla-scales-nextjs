@@ -230,6 +230,29 @@ export default function Header () {
 
             {/* Fullscreen mobile menu */}
             <div ref={menuRef} className="mobile-menu">
+                {/* Mobile Menu Top Bar matching main header layout for Logo & Close Button */}
+                <div className="mobile-menu-header">
+                    <Link href="/" className="logo mobile-logo" onClick={() => setIsMenuOpen(false)}>
+                        <span className="logo-title">
+                            Savarkundla <strong>Scales</strong>
+                        </span>
+                        <span className="logo-slogan">
+                            Precision Weighing Solutions
+                        </span>
+                    </Link>
+                    <button
+                        type="button"
+                        className={`menu-toggle${isMenuOpen ? ' active' : ''}`}
+                        onClick={() => setIsMenuOpen((prev) => !prev)}
+                        aria-label="Toggle menu"
+                        aria-expanded={isMenuOpen}
+                    >
+                        <span className="menu-bar" />
+                        <span className="menu-bar" />
+                        <span className="menu-bar" />
+                    </button>
+                </div>
+
                 <nav className="mobile-nav">
                     {NAV_LINKS.map((link, i) => (
                         <Link

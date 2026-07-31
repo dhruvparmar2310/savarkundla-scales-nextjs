@@ -229,7 +229,7 @@
     }
 }
 
-/* ---------------- Hamburger (Preserved Mobile Style) ---------------- */
+/* ---------------- Hamburger / Close Toggle ---------------- */
 .menu-toggle {
     display: none;
     flex-direction: column;
@@ -242,14 +242,23 @@
     border-radius: $radius-sm;
     background: $off-white;
     cursor: pointer;
-    z-index: 1200;
+    z-index: 1300;
+    /* Stays above the mobile menu overlay */
     position: relative;
+    transition: background 0.3s ease;
 
     @media (max-width: 992px) {
         display: flex;
     }
 
     &.active {
+        background: rgba(255, 255, 255, 0.1);
+
+        .menu-bar {
+            background: $white;
+            /* Turns white for high contrast on dark overlay */
+        }
+
         .menu-bar:nth-child(1) {
             transform: translateY(8px) rotate(45deg);
         }
@@ -270,10 +279,10 @@
     height: 2px;
     border-radius: 2px;
     background: $text;
-    transition: transform 0.35s ease, opacity 0.35s ease;
+    transition: transform 0.35s ease, opacity 0.35s ease, background 0.35s ease;
 }
 
-/* ---------------- Mobile fullscreen menu (Preserved) ---------------- */
+/* ---------------- Mobile fullscreen menu ---------------- */
 .mobile-menu {
     display: none;
     position: fixed;
@@ -283,24 +292,56 @@
     background: linear-gradient(160deg, $secondary 0%, #16233f 100%);
     z-index: 1100;
     flex-direction: column;
-    justify-content: center;
-    padding: 32px;
+    justify-content: space-between;
+    padding: 24px 32px 32px 32px;
+    overflow-y: auto;
+
+    @media (max-width: 768px) {
+        padding: 20px 20px 28px 20px;
+    }
+}
+
+.mobile-menu-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    width: 100%;
+    min-height: 72px;
+    border-bottom: 1px solid rgba($white, 0.1);
+    padding-bottom: 16px;
+}
+
+.mobile-logo {
+    .logo-title {
+        color: $white;
+        font-size: 22px;
+
+        strong {
+            color: $primary-light;
+        }
+    }
+
+    .logo-slogan {
+        color: rgba($white, 0.6);
+    }
 }
 
 .mobile-nav {
     display: flex;
     flex-direction: column;
     gap: 4px;
+    margin: auto 0;
+    width: 100%;
 }
 
 .mobile-nav-link {
     display: flex;
     align-items: baseline;
     gap: 16px;
-    padding: 18px 4px;
+    padding: 16px 4px;
     border-bottom: 1px solid rgba($white, 0.08);
     color: rgba($white, 0.85);
-    font-size: 28px;
+    font-size: 26px;
     font-weight: 600;
     letter-spacing: -0.01em;
     text-decoration: none;
@@ -313,7 +354,8 @@
     }
 
     @media (max-width: 480px) {
-        font-size: 22px;
+        font-size: 20px;
+        padding: 12px 4px;
     }
 }
 
@@ -325,23 +367,23 @@
 }
 
 .mobile-menu-footer {
-    margin-top: 48px;
-    padding-top: 24px;
+    margin-top: 24px;
+    padding-top: 20px;
     border-top: 1px solid rgba($white, 0.1);
 
     a {
         display: block;
         color: $accent;
-        font-size: 20px;
+        font-size: 18px;
         font-weight: 600;
         text-decoration: none;
-        margin-bottom: 10px;
+        margin-bottom: 8px;
     }
 
     p {
         color: rgba($white, 0.6);
-        font-size: 14px;
-        line-height: 1.6;
+        font-size: 13px;
+        line-height: 1.5;
         max-width: 320px;
     }
 }

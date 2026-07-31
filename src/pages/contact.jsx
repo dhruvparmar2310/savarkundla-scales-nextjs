@@ -11,20 +11,20 @@ const CONTACT_INFO = [
     {
         icon: (
             <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
-                <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/>
+                <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z" />
             </svg>
         ),
         title: 'Call Us',
-        details: '+91 98765 43210',
+        details: '+91 93910 23647',
         subtext: 'Mon - Sat, 9:30 AM to 8:30 PM',
-        action: 'tel:+919876543210',
+        action: 'tel:+919391023647',
         actionText: 'Call Now',
     },
     {
         icon: (
             <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
-                <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/>
-                <circle cx="12" cy="10" r="3"/>
+                <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z" />
+                <circle cx="12" cy="10" r="3" />
             </svg>
         ),
         title: 'Visit Store',
@@ -36,8 +36,8 @@ const CONTACT_INFO = [
     {
         icon: (
             <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
-                <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/>
-                <polyline points="22,6 12,13 2,6"/>
+                <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z" />
+                <polyline points="22,6 12,13 2,6" />
             </svg>
         ),
         title: 'Email Us',
@@ -48,11 +48,11 @@ const CONTACT_INFO = [
     },
 ];
 
-export default function Contact() {
+export default function Contact () {
     const heroRef = useRef(null);
     const formRef = useRef(null);
     const cardsRef = useRef(null);
-    
+
     const [formData, setFormData] = useState({
         name: '',
         phone: '',
@@ -116,7 +116,23 @@ export default function Contact() {
 
     const handleSubmit = (e) => {
         e.preventDefault();
-        // Insert submission logic here
+
+        // Format the message for WhatsApp
+        const whatsappNumber = '919391023647';
+        const textMessage =
+            `*New Inquiry from Website*\n\n` +
+            `*Name:* ${formData.name}\n` +
+            `*Phone:* ${formData.phone}\n` +
+            `*Email:* ${formData.email || 'N/A'}\n` +
+            `*Category:* ${formData.productType}\n` +
+            `*Message:* ${formData.message || 'No additional message provided'}`;
+
+        const encodedMessage = encodeURIComponent(textMessage);
+        const whatsappUrl = `https://wa.me/${whatsappNumber}?text=${encodedMessage}`;
+
+        // Open WhatsApp in a new tab
+        window.open(whatsappUrl, '_blank');
+
         setIsSubmitted(true);
     };
 
@@ -165,7 +181,7 @@ export default function Contact() {
                                     >
                                         <span>{item.actionText}</span>
                                         <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
-                                            <path d="M5 12h14M12 5l7 7-7 7"/>
+                                            <path d="M5 12h14M12 5l7 7-7 7" />
                                         </svg>
                                     </a>
                                 </div>
@@ -186,8 +202,8 @@ export default function Contact() {
                                 {isSubmitted ? (
                                     <div className="success-banner">
                                         <div className="success-icon">✓</div>
-                                        <h3>Thank You!</h3>
-                                        <p>Your message has been received. Our team will contact you shortly.</p>
+                                        <h3>Redirecting to WhatsApp!</h3>
+                                        <p>Your inquiry details have been loaded into WhatsApp. If it didn&apos;t open automatically, click below.</p>
                                         <button onClick={() => setIsSubmitted(false)} className="reset-btn">
                                             Send Another Message
                                         </button>
@@ -263,7 +279,7 @@ export default function Contact() {
                                         </div>
 
                                         <button type="submit" className="submit-btn">
-                                            <span>Send Inquiry</span>
+                                            <span>Send via WhatsApp</span>
                                             <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
                                                 <line x1="22" y1="2" x2="11" y2="13"></line>
                                                 <polygon points="22 2 15 22 11 13 2 9 22 2"></polygon>

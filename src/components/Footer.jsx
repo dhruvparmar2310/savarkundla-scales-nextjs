@@ -8,14 +8,14 @@ import {
   ShieldCheck,
   Award,
   Clock,
-  Sparkles,
+  ExternalLink,
 } from 'lucide-react';
 
 const QUICK_LINKS = [
   { label: 'Home', href: '/' },
   { label: 'About Us', href: '/about' },
   { label: 'Products', href: '/products' },
-  { label: 'Gallery', href: '/gallery' },
+  { label: 'Visual Gallery', href: '/gallery' },
   { label: 'Contact Us', href: '/contact' },
 ];
 
@@ -30,134 +30,135 @@ const CATEGORIES = [
 const MAPS_URL =
   'https://maps.google.com/maps?vet=10CAAQoqAOahcKEwjA3uP7o-2VAxUAAAAAHQAAAAAQCQ..i&rlz=1C5XQIR_enIN1198IN1198&pvq=CgwvZy8xcTVibGZjNXoiGAoSc2F2YXJrdW5kbGEgc2NhbGVzEAIYAw&lqi=ChxzYXZhcmt1bmRsYSBzY2FsZXMgaHlkZXJhYmFkSL7ZmqmVloCACFooEAAQARgAGAEYAiIcc2F2YXJrdW5kbGEgc2NhbGVzIGh5ZGVyYWJhZJIBFmVsZWN0cm9uaWNzX3dob2xlc2FsZXI&fvr=1&cs=0&um=1&ie=UTF-8&fb=1&gl=in&sa=X&ftid=0x3bcb978081555139:0xacb27a3ca2edb625';
 
-export default function Footer() {
+export default function Footer () {
   const scrollToTop = () => {
-    window.scrollTo({
-      top: 0,
-      behavior: 'smooth',
-    });
+    if (typeof window !== 'undefined') {
+      window.scrollTo({
+        top: 0,
+        behavior: 'smooth',
+      });
+    }
   };
 
   return (
-    <footer className="site-footer">
-      {/* Background Lighting & Glow Effects */}
-      <div className="footer-glow footer-glow-left" />
-      <div className="footer-glow footer-glow-right" />
-      <div className="footer-grid-overlay" />
+    <footer className="site-footer-elite">
+      {/* Dynamic Ambient Background Elements */}
+      <div className="elite-glow elite-glow-top" />
+      <div className="elite-glow elite-glow-bottom" />
+      <div className="elite-grid-pattern" />
 
-      {/* Trust Highlights Section */}
-      <div className="footer-highlights">
-        <div className="container footer-highlights-grid">
-          <div className="highlight-card">
-            <div className="highlight-icon">
-              <Award size={22} />
+      {/* Trust & Accreditations Marquee Bar */}
+      {/* <div className="elite-trust-bar">
+        <div className="container elite-trust-grid">
+          <div className="trust-badge-item">
+            <div className="trust-icon-box">
+              <Award size={20} />
             </div>
-            <div className="highlight-content">
-              <h4>Certified Precision</h4>
-              <p>Government stamping & legal metrology compliant</p>
+            <div className="trust-text">
+              <h4>Legal Metrology Certified</h4>
+              <p>Government approved stamping & verification</p>
             </div>
           </div>
 
-          <div className="highlight-card">
-            <div className="highlight-icon">
-              <ShieldCheck size={22} />
+          <div className="trust-badge-item">
+            <div className="trust-icon-box">
+              <ShieldCheck size={20} />
             </div>
-            <div className="highlight-content">
-              <h4>30+ Years Trust</h4>
-              <p>Hyderabad’s trusted weighing equipment partner</p>
+            <div className="trust-text">
+              <h4>3+ Decades Legacy</h4>
+              <p>Hyderabad’s benchmark for weighing accuracy</p>
             </div>
           </div>
 
-          <div className="highlight-card">
-            <div className="highlight-icon">
-              <Clock size={22} />
+          <div className="trust-badge-item">
+            <div className="trust-icon-box">
+              <Clock size={20} />
             </div>
-            <div className="highlight-content">
-              <h4>On-Site Service</h4>
-              <p>Prompt calibration, repair & maintenance support</p>
+            <div className="trust-text">
+              <h4>Expert On-Site Care</h4>
+              <p>Rapid calibration & technical troubleshooting</p>
             </div>
           </div>
         </div>
-      </div>
+      </div> */}
 
-      {/* Main Content Area */}
-      <div className="footer-main">
-        <div className="container footer-main-grid">
-          {/* Brand Identity Column */}
-          <div className="footer-col footer-brand-col">
-            <Link href="/" className="footer-logo">
-              <span className="logo-title">
+      {/* Core Footer Body */}
+      <div className="elite-footer-body">
+        <div className="container elite-body-grid">
+
+          {/* Col 1: Brand Matrix */}
+          <div className="elite-col brand-matrix">
+            <Link href="/" className="elite-logo-lockup">
+              <span className="logo-main-text">
                 Savarkundla <strong>Scales</strong>
               </span>
-              <span className="logo-slogan">
-                Precision Weighing Solutions
-              </span>
+              <span className="logo-sub-text">Industrial Metrology Hub</span>
             </Link>
 
-            <p className="footer-tagline">
-              Delivering industrial-grade accuracy, heavy-duty build quality, and comprehensive weighing solutions tailored for business needs.
+            <p className="brand-mission-statement">
+              Engineered for absolute accuracy. Delivering heavy-duty industrial weighing instruments, high-precision retail balances, and customized digital solutions.
             </p>
 
-            <div className="business-hours-badge">
-              <span className="hours-dot" />
-              <div className="hours-meta">
-                <span className="hours-label">Business Hours</span>
-                <span className="hours-time">Mon – Sat: 10:00 AM – 8:30 PM</span>
+            <div className="operational-status-box">
+              <span className="status-live-pulse" />
+              <div className="status-details">
+                <span className="status-title">Showroom Hours</span>
+                <span className="status-timing">Monday – Saturday: 10:00 AM – 8:30 PM</span>
               </div>
             </div>
           </div>
 
-          {/* Navigation Links Column */}
-          <div className="footer-col">
-            <h3 className="footer-heading">Navigation</h3>
-            <ul className="footer-links">
+          {/* Col 2: Quick Navigation */}
+          <div className="elite-col">
+            <h3 className="column-heading">Navigation</h3>
+            <ul className="elite-nav-links">
               {QUICK_LINKS.map((link) => (
                 <li key={link.href}>
-                  <Link href={link.href}>
+                  <Link href={link.href} className="elite-link-item">
                     <span>{link.label}</span>
-                    <ArrowUpRight size={15} className="link-arrow" />
+                    <ArrowUpRight size={14} className="hover-icon" />
                   </Link>
                 </li>
               ))}
             </ul>
           </div>
 
-          {/* Product Range Column */}
-          <div className="footer-col">
-            <h3 className="footer-heading">Product Range</h3>
-            <ul className="footer-links">
+          {/* Col 3: Product Portfolio */}
+          <div className="elite-col">
+            <h3 className="column-heading">Product Lines</h3>
+            <ul className="elite-nav-links">
               {CATEGORIES.map((cat) => (
                 <li key={cat.label}>
-                  <Link href={cat.href}>
+                  <Link href={cat.href} className="elite-link-item">
                     <span>{cat.label}</span>
-                    <ArrowUpRight size={15} className="link-arrow" />
+                    <ArrowUpRight size={14} className="hover-icon" />
                   </Link>
                 </li>
               ))}
             </ul>
           </div>
 
-          {/* Contact Cards Column */}
-          <div className="footer-col footer-contact-col">
-            <h3 className="footer-heading">Get in Touch</h3>
-            <div className="contact-list">
-              <a href="tel:+919876543210" className="contact-card">
-                <div className="icon-wrapper">
-                  <Phone size={17} />
+          {/* Col 4: Direct Access / Connections */}
+          <div className="elite-col contact-matrix">
+            <h3 className="column-heading">Direct Connect</h3>
+            <div className="elite-contact-stack">
+              <a href="tel:+919876543210" className="contact-action-card">
+                <div className="card-icon-frame">
+                  <Phone size={16} />
                 </div>
-                <div className="contact-info">
-                  <small>Call Direct</small>
-                  <strong>+91 98765 43210</strong>
+                <div className="card-text-block">
+                  <span className="label-sub">Direct Line</span>
+                  <span className="label-main">+91 98765 43210</span>
                 </div>
               </a>
 
-              <a href="mailto:info@savarkundlascales.com" className="contact-card">
-                <div className="icon-wrapper">
-                  <Mail size={17} />
+              <a href="mailto:info@savarkundlascales.com" className="contact-action-card">
+                <div className="card-icon-frame">
+                  <Mail size={16} />
                 </div>
-                <div className="contact-info">
-                  <small>Email Inquiries</small>
-                  <strong>info@savarkundlascales.com</strong>
+                <div className="card-text-block">
+                  <span className="label-sub">Email Support</span>
+                  <span className="label-main">info@savarkundlascales.com</span>
                 </div>
               </a>
 
@@ -165,43 +166,45 @@ export default function Footer() {
                 href={MAPS_URL}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="contact-card"
+                className="contact-action-card map-descriptor"
               >
-                <div className="icon-wrapper">
-                  <MapPin size={17} />
+                <div className="card-icon-frame">
+                  <MapPin size={16} />
                 </div>
-                <div className="contact-info">
-                  <small>Visit Store</small>
-                  <strong>Siddiamber Bazar, Hyderabad</strong>
+                <div className="card-text-block">
+                  <span className="label-sub">Showroom Location</span>
+                  <span className="label-main">Siddiamber Bazar, Hyderabad</span>
                 </div>
+                <ExternalLink size={13} className="external-map-icon" />
               </a>
             </div>
           </div>
+
         </div>
       </div>
 
-      {/* Bottom Bar */}
-      <div className="footer-bottom">
-        <div className="container footer-bottom-inner">
-          <p className="copyright-text">
+      {/* Copyright & Secondary Action Bar */}
+      <div className="elite-footer-bottom">
+        <div className="container bottom-inner-wrapper">
+          <p className="copyright-notice">
             © {new Date().getFullYear()} Savarkundla Scales. All rights reserved.
           </p>
 
-          <div className="footer-bottom-actions">
-            <div className="legal-links">
-              <Link href="/privacy-policy">Privacy Policy</Link>
-              <span className="dot">•</span>
-              <Link href="/terms">Terms of Service</Link>
+          <div className="bottom-meta-actions">
+            <div className="compliance-links">
+              <Link href="https://www.justdial.com/Hyderabad/Savarkundla-Scales-Siddiamber-Bazar-Main-Road-Siddiamber-Bazar/040PXX40-XX40-091105150231-M9D3_BZDET">Just Dail</Link>
+              <span className="separator">•</span>
+              <Link href="https://www.indiamart.com/savarkundlascale/">India Mart</Link>
             </div>
 
             <button
               type="button"
-              className="scroll-top-btn"
+              className="scroll-to-top-pill"
               onClick={scrollToTop}
-              aria-label="Scroll to top"
+              aria-label="Return to top of page"
             >
               <span>Back to Top</span>
-              <ArrowUp size={15} />
+              <ArrowUp size={13} />
             </button>
           </div>
         </div>
