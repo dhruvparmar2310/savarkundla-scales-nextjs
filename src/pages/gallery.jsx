@@ -10,6 +10,7 @@ if (typeof window !== 'undefined') {
     gsap.registerPlugin(ScrollTrigger);
 }
 
+const WEBSITE_URL = "https://savarkundla-scales.vercel.app";
 // Define your physical shop/showroom photos here
 const SHOP_GALLERY_ITEMS = [
     {
@@ -126,10 +127,149 @@ export default function GalleryPage () {
     return (
         <>
             <Head>
-                <title>Visual Gallery & Showroom Showcase | Savarkundla Scales</title>
+                <title>
+                    Gallery | Showroom, Weighing Scales & Store Photos | Savarkundla Scales Hyderabad
+                </title>
+
                 <meta
                     name="description"
-                    content="Explore high-resolution images of our physical store, showroom, and verified industrial weighing instruments."
+                    content="Explore the Savarkundla Scales gallery featuring our Hyderabad showroom, digital weighing scales, platform scales, bench scales, tabletop scales, hanging scales, industrial weighing machines and trusted brands including Phoenix, Sathyam and Jackson."
+                />
+
+                <meta
+                    name="keywords"
+                    content="
+Digital Weighing Scales,
+Platform, Bench, Hanging & Table Top Scales,
+Phoenix, Sathyam Digital Scale, Jackson Electronics,
+Savarkundla Scales,
+Savarkundla Scales Gallery,
+Savarkundla Scales Hyderabad,
+Weighing Scale Gallery,
+Digital Weighing Scale Images,
+Platform Scale Photos,
+Industrial Weighing Machine Gallery,
+Electronic Weighing Scale Images,
+Bench Scale Gallery,
+Table Top Scale Images,
+Hanging Scale Photos,
+Adult Weighing Scale Images,
+Commercial Weighing Scale Gallery,
+Retail Weighing Scale,
+Phoenix Weighing Scale,
+Sathyam Digital Scale,
+Jackson Electronics,
+Weighing Scale Showroom Hyderabad,
+Weighing Machine Shop Hyderabad,
+Weighing Scale Store,
+Weighing Scale Dealer Hyderabad,
+Industrial Scale Display,
+Digital Weighing Scale Near Me,
+Weighing Scale Shop Near Me,
+Industrial Weighing Scale Near Me,
+Commercial Weighing Machine Near Me,
+Platform Scale Near Me,
+Best Weighing Scale Dealer
+"
+                />
+
+                <meta name="author" content="Savarkundla Scales" />
+                <meta name="robots" content="index,follow,max-image-preview:large" />
+
+                <link rel="canonical" href={`${WEBSITE_URL}/gallery`} />
+                <link rel="icon" href="/favicon.ico" sizes="any" />
+
+                {/* Open Graph */}
+                <meta property="og:type" content="website" />
+                <meta property="og:locale" content="en_IN" />
+                <meta
+                    property="og:title"
+                    content="Gallery | Savarkundla Scales Hyderabad"
+                />
+                <meta
+                    property="og:description"
+                    content="Browse our showroom, product displays and premium weighing scale collection from trusted brands."
+                />
+                <meta
+                    property="og:url"
+                    content={`${WEBSITE_URL}/gallery`}
+                />
+                <meta
+                    property="og:site_name"
+                    content="Savarkundla Scales"
+                />
+                <meta
+                    property="og:image"
+                    content={`${WEBSITE_URL}/images/main-logo.png`}
+                />
+
+                {/* Twitter */}
+                <meta name="twitter:card" content="summary_large_image" />
+                <meta
+                    name="twitter:title"
+                    content="Gallery | Savarkundla Scales"
+                />
+                <meta
+                    name="twitter:description"
+                    content="Explore our weighing scale showroom and product gallery."
+                />
+                <meta
+                    name="twitter:image"
+                    content={`${WEBSITE_URL}/images/main-logo.png`}
+                />
+
+                <script
+                    type="application/ld+json"
+                    dangerouslySetInnerHTML={{
+                        __html: JSON.stringify([
+                            {
+                                "@context": "https://schema.org",
+                                "@type": "CollectionPage",
+                                "@id": `${WEBSITE_URL}/gallery`,
+                                "url": `${WEBSITE_URL}/gallery`,
+                                "name": "Gallery",
+                                "description": "Gallery showcasing our showroom, digital weighing scales and industrial weighing machines."
+                            },
+                            {
+                                "@context": "https://schema.org",
+                                "@type": "ImageGallery",
+                                "name": "Savarkundla Scales Gallery",
+                                "description": "Gallery featuring our Hyderabad showroom, weighing scales, installations and trusted brands."
+                            },
+                            {
+                                "@context": "https://schema.org",
+                                "@type": "ImageObject",
+                                "contentUrl": `${WEBSITE_URL}/images/shop/main-showroom.png`,
+                                "name": "Savarkundla Scales Showroom",
+                                "description": "Main showroom displaying industrial, commercial and retail weighing scales."
+                            },
+                            {
+                                "@context": "https://schema.org",
+                                "@type": "Organization",
+                                "name": "Savarkundla Scales",
+                                "url": WEBSITE_URL,
+                                "logo": `${WEBSITE_URL}/images/main-logo.png`
+                            },
+                            {
+                                "@context": "https://schema.org",
+                                "@type": "BreadcrumbList",
+                                "itemListElement": [
+                                    {
+                                        "@type": "ListItem",
+                                        "position": 1,
+                                        "name": "Home",
+                                        "item": WEBSITE_URL
+                                    },
+                                    {
+                                        "@type": "ListItem",
+                                        "position": 2,
+                                        "name": "Gallery",
+                                        "item": `${WEBSITE_URL}/gallery`
+                                    }
+                                ]
+                            }
+                        ])
+                    }}
                 />
             </Head>
 

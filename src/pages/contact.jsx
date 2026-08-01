@@ -7,6 +7,7 @@ if (typeof window !== 'undefined') {
     gsap.registerPlugin(ScrollTrigger);
 }
 
+const WEBSITE_URL = "https://savarkundla-scales.vercel.app";
 const CONTACT_INFO = [
     {
         icon: (
@@ -33,19 +34,19 @@ const CONTACT_INFO = [
         action: 'https://maps.google.com/maps?vet=10CAAQoqAOahcKEwjA3uP7o-2VAxUAAAAAHQAAAAAQCQ..i&rlz=1C5XQIR_enIN1198IN1198&pvq=CgwvZy8xcTVibGZjNXoiGAoSc2F2YXJrdW5kbGEgc2NhbGVzEAIYAw&lqi=ChxzYXZhcmt1bmRsYSBzY2FsZXMgaHlkZXJhYmFkSL7ZmqmVloCACFooEAAQARgAGAEYAiIcc2F2YXJrdW5kbGEgc2NhbGVzIGh5ZGVyYWJhZJIBFmVsZWN0cm9uaWNzX3dob2xlc2FsZXI&fvr=1&cs=0&um=1&ie=UTF-8&fb=1&gl=in&sa=X&ftid=0x3bcb978081555139:0xacb27a3ca2edb625',
         actionText: 'Get Directions',
     },
-    {
-        icon: (
-            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
-                <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z" />
-                <polyline points="22,6 12,13 2,6" />
-            </svg>
-        ),
-        title: 'Email Us',
-        details: 'sales@savarkundlascales.com',
-        subtext: 'Online inquiry support',
-        action: 'mailto:sales@savarkundlascales.com',
-        actionText: 'Send Email',
-    },
+    // {
+    //     icon: (
+    //         <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+    //             <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z" />
+    //             <polyline points="22,6 12,13 2,6" />
+    //         </svg>
+    //     ),
+    //     title: 'Email Us',
+    //     details: 'sales@savarkundlascales.com',
+    //     subtext: 'Online inquiry support',
+    //     action: 'mailto:sales@savarkundlascales.com',
+    //     actionText: 'Send Email',
+    // },
 ];
 
 export default function Contact () {
@@ -139,10 +140,186 @@ export default function Contact () {
     return (
         <>
             <Head>
-                <title>Contact Us | Savarkundla Scales</title>
+                <title>
+                    Contact Savarkundla Scales | Weighing Scale Dealer in Hyderabad
+                </title>
+
                 <meta
                     name="description"
-                    content="Get in touch with Savarkundla Scales in Siddiamber Bazar, Hyderabad for high-precision weighing scales and custom quotes."
+                    content="Contact Savarkundla Scales for digital weighing scales, industrial weighing machines, platform scales, tabletop scales, bench scales and commercial weighing solutions. Visit our showroom in Siddiamber Bazar, Hyderabad or request a quote via WhatsApp."
+                />
+
+                <meta
+                    name="keywords"
+                    content="
+Contact Savarkundla Scales,
+Savarkundla Scales Hyderabad,
+Contact Number of Savarkundla Scales,
+Weighing Scale Dealer Hyderabad,
+Digital Weighing Scale Supplier,
+Industrial Weighing Machine Dealer,
+Commercial Weighing Scale Supplier,
+Platform Weighing Scale Dealer,
+Bench Weighing Scale,
+Table Top Weighing Scale,
+Electronic Weighing Scale,
+Retail Weighing Scale,
+Heavy Duty Platform Scale,
+Hanging Weighing Scale,
+Adult Weighing Scale,
+Phoenix Weighing Scale,
+Sathyam Digital Scale,
+Jackson Electronics,
+Weighing Scale Shop Hyderabad,
+Digital Weighing Machine Hyderabad,
+Weighing Scale Dealer Near Me,
+Weighing Scale Shop Near Me,
+Industrial Weighing Scale Near Me,
+Commercial Weighing Machine Near Me,
+Platform Scale Near Me,
+Digital Weighing Scale Near Me,
+Electronic Weighing Machine Near Me,
+Get Quote Weighing Scale,
+Buy Weighing Scale Hyderabad
+"
+                />
+
+                <meta name="author" content="Savarkundla Scales" />
+                <meta name="robots" content="index,follow,max-image-preview:large" />
+
+                <link rel="canonical" href={`${WEBSITE_URL}/contact`} />
+                <link rel="icon" href="/favicon.ico" sizes="any" />
+
+                {/* Open Graph */}
+                <meta property="og:type" content="website" />
+                <meta property="og:locale" content="en_IN" />
+                <meta
+                    property="og:title"
+                    content="Contact Savarkundla Scales | Hyderabad"
+                />
+                <meta
+                    property="og:description"
+                    content="Visit our Hyderabad showroom or contact us for industrial, commercial and retail weighing scales."
+                />
+                <meta
+                    property="og:url"
+                    content={`${WEBSITE_URL}/contact`}
+                />
+                <meta
+                    property="og:site_name"
+                    content="Savarkundla Scales"
+                />
+                <meta
+                    property="og:image"
+                    content={`${WEBSITE_URL}/images/main-logo.png`}
+                />
+
+                {/* Twitter */}
+                <meta name="twitter:card" content="summary_large_image" />
+                <meta
+                    name="twitter:title"
+                    content="Contact Savarkundla Scales"
+                />
+                <meta
+                    name="twitter:description"
+                    content="Get in touch with Hyderabad's trusted weighing scale dealer."
+                />
+                <meta
+                    name="twitter:image"
+                    content={`${WEBSITE_URL}/images/main-logo.png`}
+                />
+
+                <script
+                    type="application/ld+json"
+                    dangerouslySetInnerHTML={{
+                        __html: JSON.stringify([
+                            {
+                                "@context": "https://schema.org",
+                                "@type": "ContactPage",
+                                "@id": `${WEBSITE_URL}/contact`,
+                                "url": `${WEBSITE_URL}/contact`,
+                                "name": "Contact Savarkundla Scales",
+                                "description": "Contact Savarkundla Scales for weighing scales, quotations and business inquiries."
+                            },
+                            {
+                                "@context": "https://schema.org",
+                                "@type": "LocalBusiness",
+                                "@id": `${WEBSITE_URL}/#business`,
+                                "name": "Savarkundla Scales",
+                                "url": WEBSITE_URL,
+                                "logo": `${WEBSITE_URL}/images/main-logo.png`,
+                                "image": `${WEBSITE_URL}/images/shop/main-showroom.png`,
+                                "telephone": "+91-9391023647",
+                                "priceRange": "₹₹",
+
+                                "address": {
+                                    "@type": "PostalAddress",
+                                    "streetAddress": "Opp. Government Boys High School, Siddiamber Bazar Main Road",
+                                    "addressLocality": "Hyderabad",
+                                    "addressRegion": "Telangana",
+                                    "postalCode": "500012",
+                                    "addressCountry": "IN"
+                                },
+
+                                "geo": {
+                                    "@type": "GeoCoordinates",
+                                    "latitude": "17.3736",
+                                    "longitude": "78.4735"
+                                },
+
+                                "openingHoursSpecification": [
+                                    {
+                                        "@type": "OpeningHoursSpecification",
+                                        "dayOfWeek": [
+                                            "Monday",
+                                            "Tuesday",
+                                            "Wednesday",
+                                            "Thursday",
+                                            "Friday",
+                                            "Saturday"
+                                        ],
+                                        "opens": "10:00",
+                                        "closes": "20:30"
+                                    }
+                                ],
+
+                                "contactPoint": {
+                                    "@type": "ContactPoint",
+                                    "telephone": "+91-9391023647",
+                                    "contactType": "sales",
+                                    "areaServed": "IN",
+                                    "availableLanguage": [
+                                        "English",
+                                        "Hindi",
+                                        "Telugu"
+                                    ]
+                                },
+
+                                "sameAs": [
+                                    "https://www.justdial.com/Hyderabad/Savarkundla-Scales-Siddiamber-Bazar-Main-Road-Siddiamber-Bazar/040PXX40-XX40-091105150231-M9D3_BZDET",
+                                    "https://www.indiamart.com/savarkundlascale/profile.html"
+                                ]
+                            },
+                            {
+                                "@context": "https://schema.org",
+                                "@type": "BreadcrumbList",
+                                "itemListElement": [
+                                    {
+                                        "@type": "ListItem",
+                                        "position": 1,
+                                        "name": "Home",
+                                        "item": WEBSITE_URL
+                                    },
+                                    {
+                                        "@type": "ListItem",
+                                        "position": 2,
+                                        "name": "Contact",
+                                        "item": `${WEBSITE_URL}/contact`
+                                    }
+                                ]
+                            }
+                        ])
+                    }}
                 />
             </Head>
 

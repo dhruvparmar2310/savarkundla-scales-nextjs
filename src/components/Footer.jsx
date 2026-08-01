@@ -47,41 +47,6 @@ export default function Footer () {
       <div className="elite-glow elite-glow-bottom" />
       <div className="elite-grid-pattern" />
 
-      {/* Trust & Accreditations Marquee Bar */}
-      {/* <div className="elite-trust-bar">
-        <div className="container elite-trust-grid">
-          <div className="trust-badge-item">
-            <div className="trust-icon-box">
-              <Award size={20} />
-            </div>
-            <div className="trust-text">
-              <h4>Legal Metrology Certified</h4>
-              <p>Government approved stamping & verification</p>
-            </div>
-          </div>
-
-          <div className="trust-badge-item">
-            <div className="trust-icon-box">
-              <ShieldCheck size={20} />
-            </div>
-            <div className="trust-text">
-              <h4>3+ Decades Legacy</h4>
-              <p>Hyderabad’s benchmark for weighing accuracy</p>
-            </div>
-          </div>
-
-          <div className="trust-badge-item">
-            <div className="trust-icon-box">
-              <Clock size={20} />
-            </div>
-            <div className="trust-text">
-              <h4>Expert On-Site Care</h4>
-              <p>Rapid calibration & technical troubleshooting</p>
-            </div>
-          </div>
-        </div>
-      </div> */}
-
       {/* Core Footer Body */}
       <div className="elite-footer-body">
         <div className="container elite-body-grid">
@@ -142,23 +107,13 @@ export default function Footer () {
           <div className="elite-col contact-matrix">
             <h3 className="column-heading">Direct Connect</h3>
             <div className="elite-contact-stack">
-              <a href="tel:+919876543210" className="contact-action-card">
+              <a href="tel:+919391023647" className="contact-action-card">
                 <div className="card-icon-frame">
                   <Phone size={16} />
                 </div>
                 <div className="card-text-block">
                   <span className="label-sub">Direct Line</span>
-                  <span className="label-main">+91 98765 43210</span>
-                </div>
-              </a>
-
-              <a href="mailto:info@savarkundlascales.com" className="contact-action-card">
-                <div className="card-icon-frame">
-                  <Mail size={16} />
-                </div>
-                <div className="card-text-block">
-                  <span className="label-sub">Email Support</span>
-                  <span className="label-main">info@savarkundlascales.com</span>
+                  <span className="label-main">+91 93910 23647</span>
                 </div>
               </a>
 
@@ -186,13 +141,26 @@ export default function Footer () {
       {/* Copyright & Secondary Action Bar */}
       <div className="elite-footer-bottom">
         <div className="container bottom-inner-wrapper">
-          <p className="copyright-notice">
-            © {new Date().getFullYear()} Savarkundla Scales. All rights reserved.
-          </p>
+          <div className="copyright-group">
+            <p className="copyright-notice">
+              © {new Date().getFullYear()} Savarkundla Scales. All rights reserved.
+            </p>
+            <span className="developer-credit">
+              Developed by{' '}
+              <a
+                href="https://dhanparmar.netlify.app"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="developer-link"
+              >
+                Dhruv Parmar
+              </a>
+            </span>
+          </div>
 
           <div className="bottom-meta-actions">
             <div className="compliance-links">
-              <Link href="https://www.justdial.com/Hyderabad/Savarkundla-Scales-Siddiamber-Bazar-Main-Road-Siddiamber-Bazar/040PXX40-XX40-091105150231-M9D3_BZDET">Just Dail</Link>
+              <Link href="https://www.justdial.com/Hyderabad/Savarkundla-Scales-Siddiamber-Bazar-Main-Road-Siddiamber-Bazar/040PXX40-XX40-091105150231-M9D3_BZDET">Just Dial</Link>
               <span className="separator">•</span>
               <Link href="https://www.indiamart.com/savarkundlascale/">India Mart</Link>
             </div>

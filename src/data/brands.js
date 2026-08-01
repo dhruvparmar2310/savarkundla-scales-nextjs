@@ -55,7 +55,68 @@ export const brands = [
         "#263238"
       ]
     },
-  
+    {
+      slug: "phoenix-true-way-to-weigh",
+    
+      name: "Phoenix True Way To Weigh",
+    
+      logo: "/images/brands/phoenix/logo.png",
+    
+      banner: "/images/brands/phoenix/banner.jpg",
+    
+      shortDescription:
+        "Phoenix (Nitiraj Engineers Ltd.) is one of India's leading manufacturers of electronic weighing scales and weighing solutions, offering reliable commercial, industrial and healthcare weighing equipment with precision, durability and advanced technology.",
+    
+      about: {
+        badge: "ABOUT THE BRAND",
+    
+        title: "India's Trusted Weighing Solutions",
+    
+        description:
+          "Established in 1989, Phoenix by Nitiraj Engineers Ltd. manufactures high-quality electronic weighing scales for commercial, industrial and healthcare applications. Designed and manufactured in India, Phoenix products are known for their precision, durability, innovative features and dependable performance across retail stores, warehouses, hospitals and industrial environments."
+      },
+    
+      categories: [
+        "Adult Weighing Scales",
+        "Hanging Scales",
+        "Heavy Duty Platform Scales",
+        "Bench Scales",
+        "Tabletop Scales",
+        "Commercial Weighing Scales"
+      ],
+    
+      products: [
+        {
+          name: "Adult Weighing Scale",
+          image: "/images/brands/phoenix/adult-weighing-scale.png"
+        },
+        {
+          name: "Hanging Scale",
+          image: "/images/brands/phoenix/hanging-scale.png"
+        },
+        {
+          name: "Heavy Duty Platform Scale",
+          image: "/images/brands/phoenix/heavy-duty-platform-scale.png"
+        },
+        {
+          name: "NHS Hanging Scale",
+          image: "/images/brands/phoenix/NHS-hanging-scale.png"
+        },
+        {
+          name: "Premium Bench Scale (NBW Series)",
+          image: "/images/brands/phoenix/Premium_Bench_Scale_NBW_Series.png"
+        },
+        {
+          name: "Smart Tabletop Scale",
+          image: "/images/brands/phoenix/Smart-tabletop.png"
+        }
+      ],
+    
+      colorTheme: [
+        "#1E88E5",
+        "#263238"
+      ]
+    },
     {
       slug: "jackson-electronics",
       name: "Jackson Electronics",

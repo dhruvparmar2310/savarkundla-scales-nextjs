@@ -3,8 +3,8 @@ import Head from 'next/head';
 import Link from 'next/link';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/dist/ScrollTrigger';
-import { 
-  ShieldCheck, 
+import {
+  ShieldCheck,
   Wrench,
   Scale,
   Building2,
@@ -53,7 +53,8 @@ const MILESTONES = [
   { year: 'Present', title: 'Smart Metrology Era', desc: 'Integrating IoT diagnostic capabilities, thermal bill-printing integration, and cloud-synced inventory tracking.' },
 ];
 
-export default function AboutUs() {
+const WEBSITE_URL = "https://savarkundla-scales.vercel.app";
+export default function AboutUs () {
   const pageRef = useRef(null);
   const heroRef = useRef(null);
   const statsRef = useRef(null);
@@ -75,7 +76,7 @@ export default function AboutUs() {
       STATS.forEach((stat, idx) => {
         const obj = { val: 0 };
         const el = document.getElementById(`stat-val-${idx}`);
-        
+
         ScrollTrigger.create({
           trigger: statsRef.current,
           start: 'top 85%',
@@ -170,10 +171,160 @@ export default function AboutUs() {
   return (
     <>
       <Head>
-        <title>About Us | Savarkundla Scales - Precision Metrology in Hyderabad</title>
+        <title>
+          About Savarkundla Scales | Leading Weighing Scale Dealer in Hyderabad
+        </title>
+
         <meta
           name="description"
-          content="Discover Savarkundla Scales in Siddiamber Bazar, Hyderabad. Over 30 years of excellence in manufacturing and distributing certified industrial scales, electronic balances, and weighbridges."
+          content="Learn about Savarkundla Scales, a trusted weighing scale dealer in Hyderabad with over 30 years of experience. We supply digital weighing scales, industrial platform scales, tabletop scales, bench scales, hanging scales, healthcare weighing machines and Legal Metrology approved weighing solutions."
+        />
+
+        <meta
+          name="keywords"
+          content="
+          Savarkundla Scales,
+          Savarkundla Scales Hyderabad,
+About Savarkundla Scales,
+Weighing scale dealer Hyderabad,
+Electronic weighing scale supplier,
+Industrial weighing scale dealer,
+Commercial weighing machine supplier,
+Platform scale dealer,
+Digital weighing machine shop,
+Bench scale supplier,
+Table top weighing scale,
+Hanging weighing scale,
+Heavy duty platform scale,
+Health weighing scale,
+Electronic weighing machine,
+Legal Metrology approved scales,
+Phoenix weighing scale dealer,
+Sathyam weighing scale dealer,
+Jackson weighing scale dealer,
+Industrial weighing machine Hyderabad,
+Best weighing scale dealer,
+Digital weighing scale near me,
+Weighing scale shop near me,
+Industrial weighing scale near me,
+Platform weighing scale near me,
+Commercial weighing machine near me,
+Weighing machine supplier near me
+"
+        />
+
+        <meta name="author" content="Savarkundla Scales" />
+        <meta name="robots" content="index,follow,max-image-preview:large" />
+
+        <link rel="canonical" href={`${WEBSITE_URL}/about`} />
+        <link rel="icon" href="/favicon.ico" sizes="any" />
+
+        {/* Open Graph */}
+        <meta property="og:type" content="website" />
+        <meta property="og:locale" content="en_IN" />
+        <meta
+          property="og:title"
+          content="About Savarkundla Scales | Trusted Weighing Scale Dealer in Hyderabad"
+        />
+        <meta
+          property="og:description"
+          content="Over 30 years of excellence in supplying industrial, commercial and retail weighing scales. Trusted dealer of Phoenix, Sathyam and Jackson weighing solutions."
+        />
+        <meta
+          property="og:url"
+          content={`${WEBSITE_URL}/about`}
+        />
+        <meta
+          property="og:site_name"
+          content="Savarkundla Scales"
+        />
+        <meta
+          property="og:image"
+          content={`${WEBSITE_URL}/images/main-logo.png`}
+        />
+
+        {/* Twitter */}
+        <meta name="twitter:card" content="summary_large_image" />
+        <meta
+          name="twitter:title"
+          content="About Savarkundla Scales"
+        />
+        <meta
+          name="twitter:description"
+          content="Leading supplier of industrial and commercial weighing scales in Hyderabad."
+        />
+        <meta
+          name="twitter:image"
+          content={`${WEBSITE_URL}/images/main-logo.png`}
+        />
+
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{
+            __html: JSON.stringify([
+              {
+                "@context": "https://schema.org",
+                "@type": "AboutPage",
+                "@id": `${WEBSITE_URL}/about`,
+                "url": `${WEBSITE_URL}/about`,
+                "name": "About Savarkundla Scales",
+                "description":
+                  "Learn about Savarkundla Scales, Hyderabad's trusted supplier of electronic weighing scales and industrial weighing solutions."
+              },
+              {
+                "@context": "https://schema.org",
+                "@type": "LocalBusiness",
+                "@id": `${WEBSITE_URL}/#business`,
+                "name": "Savarkundla Scales",
+                "url": WEBSITE_URL,
+                "logo": `${WEBSITE_URL}/images/main-logo.png`,
+                "image": `${WEBSITE_URL}/images/store.jpg`,
+                "telephone": "+91-9391023647",
+                "priceRange": "₹₹",
+
+                "address": {
+                  "@type": "PostalAddress",
+                  "streetAddress": "Siddiamber Bazar Main Road",
+                  "addressLocality": "Hyderabad",
+                  "addressRegion": "Telangana",
+                  "postalCode": "500012",
+                  "addressCountry": "IN"
+                },
+
+                "geo": {
+                  "@type": "GeoCoordinates",
+                  "latitude": "17.3850",
+                  "longitude": "78.4867"
+                },
+
+                "description":
+                  "Savarkundla Scales is a trusted supplier of industrial, commercial and retail weighing scales in Hyderabad offering platform scales, tabletop scales, hanging scales, healthcare scales and Legal Metrology compliant weighing solutions.",
+
+                "sameAs": [
+                  "https://www.justdial.com/Hyderabad/Savarkundla-Scales-Siddiamber-Bazar-Main-Road-Siddiamber-Bazar/040PXX40-XX40-091105150231-M9D3_BZDET",
+                  "https://www.indiamart.com/savarkundlascale/profile.html"
+                ]
+              },
+              {
+                "@context": "https://schema.org",
+                "@type": "BreadcrumbList",
+                "itemListElement": [
+                  {
+                    "@type": "ListItem",
+                    "position": 1,
+                    "name": "Home",
+                    "item": WEBSITE_URL
+                  },
+                  {
+                    "@type": "ListItem",
+                    "position": 2,
+                    "name": "About Us",
+                    "item": `${WEBSITE_URL}/about`
+                  }
+                ]
+              }
+            ])
+          }}
         />
       </Head>
 
@@ -278,7 +429,7 @@ export default function AboutUs() {
                   <span className="mockup-title">basic_firm_information.profile</span>
                 </div>
                 <div className="mockup-body">
-                  
+
                   <div className="info-row">
                     <div className="info-label-group">
                       <Briefcase size={16} />

@@ -16,8 +16,8 @@ const NAV_LINKS = [
     { label: 'Contact', href: '/contact' },
 ];
 
-const PHONE = '+91 98765 43210';
-const PHONE_HREF = 'tel:+919876543210';
+const PHONE = '+91 93910 23647';
+const PHONE_HREF = 'tel:+919391023647';
 const MAPS_URL =
     'https://maps.google.com/maps?vet=10CAAQoqAOahcKEwjA3uP7o-2VAxUAAAAAHQAAAAAQCQ..i&rlz=1C5XQIR_enIN1198IN1198&pvq=CgwvZy8xcTVibGZjNXoiGAoSc2F2YXJrdW5kbGEgc2NhbGVzEAIYAw&lqi=ChxzYXZhcmt1bmRsYSBzY2FsZXMgaHlkZXJhYmFkSL7ZmqmVloCACFooEAAQARgAGAEYAiIcc2F2YXJrdW5kbGEgc2NhbGVzIGh5ZGVyYWJhZJIBFmVsZWN0cm9uaWNzX3dob2xlc2FsZXI&fvr=1&cs=0&um=1&ie=UTF-8&fb=1&gl=in&sa=X&ftid=0x3bcb978081555139:0xacb27a3ca2edb625';
 

@@ -449,6 +449,35 @@ $brand-glow: #38bdf8;
             box-shadow: 0 8px 20px -4px rgba(2, 132, 199, 0.4);
         }
     }
+
+    .copyright-group {
+        display: flex;
+        flex-direction: column;
+        gap: 0.25rem;
+
+        @media (min-width: 769px) {
+            flex-direction: row;
+            align-items: center;
+            gap: 1rem;
+        }
+    }
+
+    .developer-credit {
+        font-size: 0.8rem;
+        color: $text-dimmed;
+
+        .developer-link {
+            color: $text-muted;
+            text-decoration: none;
+            font-weight: 600;
+            transition: color 0.2s ease;
+
+            &:hover {
+                color: $brand-glow;
+                text-decoration: underline;
+            }
+        }
+    }
 }
 
 /* ==========================================================================
