@@ -1,5 +1,5 @@
 /* ==========================================================================
-   DYNAMIC INDUSTRIAL CATALOG STYLES (Strictly Scoped)
+   DYNAMIC INDUSTRIAL CATALOG STYLES (Fixed Sidebar & Modal Layout)
    ========================================================================== */
 
 $bg-deep: #060b18;
@@ -14,12 +14,36 @@ $text-sub: #475569;
     color: $text-main;
     min-height: 100vh;
     position: relative;
-    overflow-x: hidden;
+    overflow-x: clip;
     padding-top: 6.5rem;
     transition: background 0.4s ease;
 
+    .btn-whatsapp-corner {
+        position: absolute;
+        bottom: 0.65rem;
+        right: 0.65rem;
+        z-index: 5;
+        background: #25D366;
+        color: #ffffff;
+        border: none;
+        border-radius: 50%;
+        width: 2.25rem;
+        height: 2.25rem;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        cursor: pointer;
+        box-shadow: 0 4px 12px rgba(37, 211, 102, 0.4);
+        transition: transform 0.2s ease, background 0.2s ease;
+
+        &:hover {
+            background: #20ba5a !important;
+            transform: scale(1.08);
+        }
+    }
+
     .container {
-        max-width: 86rem;
+        max-width: 96rem;
         margin: 0 auto;
         padding: 0 2rem;
         position: relative;
@@ -27,12 +51,12 @@ $text-sub: #475569;
     }
 
     /* ==========================================================================
-        HERO SECTION
-        ========================================================================== */
+          HERO SECTION
+          ========================================================================== */
     .catalog-hero {
         position: relative;
         color: #ffffff;
-        padding: 5rem 0 4rem;
+        padding: 5rem 0 5rem;
         text-align: center;
         overflow: hidden;
         transition: background 0.5s ease;
@@ -66,16 +90,16 @@ $text-sub: #475569;
             color: var(--brand-primary);
             font-size: 0.8125rem;
             font-weight: 700;
-            margin-bottom: 1.25rem;
+            margin-bottom: 1rem;
         }
 
         .hero-title {
-            font-size: 3.25rem;
+            font-size: 2.75rem;
             font-weight: 800;
             line-height: 1.2;
             letter-spacing: -0.03em;
             max-width: 52rem;
-            margin-bottom: 1.25rem;
+            margin-bottom: 0.75rem;
 
             .text-gradient {
                 background: linear-gradient(135deg, #ffffff 20%, var(--brand-primary) 100%);
@@ -85,97 +109,318 @@ $text-sub: #475569;
         }
 
         .hero-subtitle {
-            font-size: 1rem;
-            line-height: 1.65;
-            color: #94a3b8;
-            max-width: 42rem;
-            margin-bottom: 2.5rem;
+            font-size: 0.925rem;
+            line-height: 1.6;
+            color: #ffffff;
+            max-width: 40rem;
+            margin: 0;
         }
+    }
 
-        .brand-switcher-pills {
+    /* ==========================================================================
+       MOBILE BRAND DRAWER TOGGLE
+       ========================================================================== */
+    .mobile-brand-toggle-bar {
+        display: none;
+        background: #ffffff;
+        border-bottom: 1px solid $border-light;
+        padding: 0.75rem 1.25rem;
+        position: sticky;
+        top: 4.5rem;
+        z-index: 99;
+
+        .mobile-filter-btn {
+            width: 100%;
             display: flex;
             align-items: center;
-            gap: 1rem;
-            background: rgba(255, 255, 255, 0.04);
-            border: 1px solid rgba(255, 255, 255, 0.1);
-            padding: 0.5rem;
+            justify-content: center;
+            gap: 0.5rem;
+            background: $bg-light;
+            border: 1px solid $border-light;
+            padding: 0.65rem;
+            border-radius: 0.5rem;
+            font-size: 0.85rem;
+            color: $text-main;
+            cursor: pointer;
+
+            strong {
+                color: var(--brand-primary);
+            }
+        }
+    }
+
+    @media (max-width: 1024px) {
+        .catalog-main-layout {
+            grid-template-columns: 1fr;
+        }
+
+        /* Only show the toggle bar on mobile viewports when the modal is closed */
+        .mobile-brand-toggle-bar {
+            display: block;
+        }
+
+        /* AMAZON-STYLE STICKY FULL-HEIGHT SIDEBAR (MOBILE MODAL) */
+        .amazon-sidebar {
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%) scale(0.95);
+            width: 90%;
+            max-width: 24rem;
+            max-height: 85vh;
+            z-index: 1100;
             border-radius: 1rem;
-            backdrop-filter: blur(10px);
+            overflow-y: auto;
+            background: #ffffff;
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+            box-shadow: 0 25px 50px rgba(0, 0, 0, 0.25);
+            padding: 1.75rem;
 
-            .brand-tab-btn {
+            &.mobile-modal-open {
+                opacity: 1;
+                visibility: visible;
+                transform: translate(-50%, -50%) scale(1);
+            }
+
+            .sidebar-header-mobile {
                 display: flex;
-                align-items: center;
-                gap: 0.5rem;
-                padding: 0.75rem 1.5rem;
-                background: transparent;
-                border: none;
-                color: #94a3b8;
-                font-size: 0.875rem;
-                font-weight: 700;
-                border-radius: 0.75rem;
-                cursor: pointer;
-                transition: all 0.3s ease;
+            }
 
-                &:hover {
-                    color: #ffffff;
-                    background: rgba(255, 255, 255, 0.06);
+            .sidebar-section {
+                h4 {
+                    display: none;
                 }
 
-                &.active {
-                    background: var(--brand-primary);
-                    color: #111827;
-                    box-shadow: 0 4px 20px var(--brand-glow);
+                .sidebar-links-list {
+                    gap: 0.5rem;
+
+                    .sidebar-link-item {
+                        padding: 0.875rem 1rem;
+                        background: $bg-light;
+                        border: 1px solid $border-light;
+                        border-radius: 0.6rem;
+                        border-left: 4px solid transparent;
+
+                        .link-text {
+                            font-size: 0.95rem;
+                            font-weight: 700;
+                            color: $text-main;
+                        }
+
+                        &:hover {
+                            background: $border-light;
+                        }
+
+                        &.active {
+                            background: var(--brand-badge-bg);
+                            border-color: var(--brand-border-glow);
+                            border-left-color: var(--brand-primary);
+
+                            .link-text {
+                                color: var(--brand-primary);
+                            }
+                        }
+                    }
                 }
             }
         }
     }
 
     /* ==========================================================================
-        BRAND HIGHLIGHT CARD
-        ========================================================================== */
-    .brand-info-section {
-        margin-top: -2rem;
-        margin-bottom: 3rem;
-        position: relative;
-        z-index: 10;
+          MAIN CATALOG LAYOUT (STICKY SIDEBAR + GRID)
+          ========================================================================== */
+    .catalog-main-layout {
+        display: grid;
+        grid-template-columns: 16rem 1fr;
+        gap: 2rem;
+        padding-top: 2rem;
+        padding-bottom: 5rem;
+        align-items: start;
     }
 
-    .brand-highlight-card {
+    /* AMAZON-STYLE STICKY FULL-HEIGHT SIDEBAR */
+    .amazon-sidebar {
         background: #ffffff;
         border: 1px solid $border-light;
+        border-radius: 1rem;
+        padding: 1.5rem 1rem;
+        position: sticky;
+        top: 8rem;
+        max-height: calc(100vh - 9rem);
+        overflow-y: auto;
+        box-shadow: 0 4px 20px rgba(0, 0, 0, 0.02);
+        z-index: 10;
+
+        .sidebar-header-mobile {
+            display: none;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 1rem;
+            padding-bottom: 0.5rem;
+            border-bottom: 1px solid $border-light;
+
+            h3 {
+                font-size: 0.95rem;
+                font-weight: 800;
+                color: $text-main;
+                margin: 0;
+            }
+
+            .close-drawer {
+                background: none;
+                border: none;
+                color: $text-sub;
+                cursor: pointer;
+            }
+        }
+
+        .sidebar-section {
+            h4 {
+                font-size: 0.75rem;
+                font-weight: 800;
+                text-transform: uppercase;
+                letter-spacing: 0.08em;
+                color: $text-main;
+                margin-bottom: 0.75rem;
+                padding-left: 0.5rem;
+            }
+
+            .sidebar-links-list {
+                list-style: none;
+                padding: 0;
+                margin: 0;
+                display: flex;
+                flex-direction: column;
+                gap: 0.4rem;
+
+                li {
+                    margin: 0;
+                }
+
+                .sidebar-link-item {
+                    width: 100%;
+                    display: flex;
+                    align-items: center;
+                    background: transparent;
+                    border: none;
+                    border-left: 3px solid transparent;
+                    padding: 0.6rem 0.75rem;
+                    border-radius: 0 0.4rem 0.4rem 0;
+                    text-align: left;
+                    cursor: pointer;
+                    transition: all 0.2s ease;
+
+                    .link-text {
+                        font-size: 0.85rem;
+                        font-weight: 600;
+                        color: $text-sub;
+                        transition: color 0.2s ease;
+                    }
+
+                    &:hover {
+                        background: $bg-light;
+
+                        .link-text {
+                            color: var(--brand-primary);
+                        }
+                    }
+
+                    &.active {
+                        background: var(--brand-badge-bg);
+                        border-left-color: var(--brand-primary);
+
+                        .link-text {
+                            color: var(--brand-primary);
+                            font-weight: 800;
+                        }
+                    }
+                }
+            }
+        }
+    }
+
+    /* RIGHT CONTENT AREA */
+    .catalog-content-area {
+        display: flex;
+        flex-direction: column;
+        gap: 1.5rem;
+        min-width: 0;
+    }
+
+    /* ==========================================================================
+          PREMIUM BRAND HIGHLIGHT CARD REDESIGN
+          ========================================================================== */
+    .brand-highlight-card {
+        position: relative;
+        border: 1px solid rgba(255, 255, 255, 0.08);
         border-radius: 1.25rem;
-        padding: 2.25rem 2.5rem;
-        box-shadow: 0 15px 35px rgba(0, 0, 0, 0.04);
+        padding: 2rem 2.25rem;
+        box-shadow: 0 16px 40px rgba(0, 0, 0, 0.12);
         display: flex;
         align-items: center;
         justify-content: space-between;
         gap: 2rem;
-        border-left: 5px solid var(--brand-primary);
-        transition: border-color 0.4s ease;
+        overflow: hidden;
+        transition: all 0.4s ease;
+
+        &::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            bottom: 0;
+            width: 4px;
+            background: var(--brand-primary);
+            box-shadow: 0 0 16px var(--brand-primary);
+        }
+
+        .brand-glow-fx {
+            position: absolute;
+            top: -50%;
+            right: -20%;
+            width: 18rem;
+            height: 18rem;
+            background: radial-gradient(circle, var(--brand-glow) 0%, transparent 70%);
+            pointer-events: none;
+            filter: blur(40px);
+            transition: background 0.4s ease;
+        }
 
         .brand-info-content {
-            max-width: 48rem;
+            position: relative;
+            z-index: 2;
+            max-width: 42rem;
 
-            .brand-badge-sm {
-                display: inline-block;
-                font-size: 0.7rem;
+            .brand-badge-wrapper {
+                display: inline-flex;
+                align-items: center;
+                gap: 0.4rem;
+                font-size: 0.6875rem;
                 font-weight: 800;
                 text-transform: uppercase;
-                letter-spacing: 0.1em;
+                letter-spacing: 0.12em;
                 color: var(--brand-primary);
-                margin-bottom: 0.5rem;
-                transition: color 0.4s ease;
+                background: var(--brand-badge-bg);
+                border: 1px solid var(--brand-border-glow);
+                padding: 0.3rem 0.75rem;
+                border-radius: 2rem;
+                margin-bottom: 0.75rem;
+                transition: all 0.4s ease;
             }
 
             h2 {
                 font-size: 1.75rem;
                 font-weight: 800;
-                color: $text-main;
+                color: var(--brand-primary);
+                letter-spacing: -0.02em;
                 margin-bottom: 0.5rem;
+                line-height: 1.25;
             }
 
             p {
-                font-size: 0.9375rem;
+                font-size: 0.9rem;
                 color: $text-sub;
                 line-height: 1.6;
                 margin: 0;
@@ -183,50 +428,57 @@ $text-sub: #475569;
         }
 
         .brand-stats-row {
+            position: relative;
+            z-index: 2;
             display: flex;
-            gap: 2rem;
+            gap: 1rem;
+            flex-shrink: 0;
 
             .b-stat {
                 display: flex;
                 flex-direction: column;
                 align-items: center;
-                background: $bg-light;
-                padding: 1rem 1.5rem;
-                border-radius: 0.85rem;
-                border: 1px solid $border-light;
+                justify-content: center;
+                background: rgba(255, 255, 255, 0.861);
+                border: 1px solid var(--brand-border-glow);
+                backdrop-filter: blur(8px);
+                padding: 1rem 1.25rem;
+                border-radius: 0.875rem;
+                min-width: 6.5rem;
+                transition: transform 0.3s ease, border-color 0.3s ease;
 
                 strong {
-                    font-size: 1.5rem;
+                    font-size: 1.35rem;
                     font-weight: 800;
                     color: $text-main;
+                    letter-spacing: -0.02em;
+                    margin-bottom: 0.1rem;
                 }
 
                 span {
-                    font-size: 0.75rem;
-                    color: $text-sub;
+                    font-size: 0.6875rem;
+                    color: #94a3b8;
                     font-weight: 600;
+                    text-transform: uppercase;
+                    letter-spacing: 0.05em;
                 }
             }
         }
     }
 
     /* ==========================================================================
-        CATALOG CONTROLS
-        ========================================================================== */
-    .catalog-controls-section {
-        margin-bottom: 3rem;
-    }
-
+          CATALOG CONTROLS (SEARCH & CATEGories)
+          ========================================================================== */
     .catalog-controls {
         background: #ffffff;
         border: 1px solid $border-light;
-        border-radius: 1.25rem;
-        padding: 1.25rem 1.75rem;
+        border-radius: 1rem;
+        padding: 1rem 1.25rem;
         box-shadow: 0 4px 20px rgba(0, 0, 0, 0.02);
         display: flex;
         align-items: center;
         justify-content: space-between;
-        gap: 1.5rem;
+        gap: 1.25rem;
     }
 
     .catalog-search-box {
@@ -234,21 +486,21 @@ $text-sub: #475569;
         display: flex;
         align-items: center;
         flex: 1;
-        max-width: 24rem;
+        max-width: 20rem;
 
         .search-icon {
             position: absolute;
-            left: 1rem;
+            left: 0.875rem;
             color: #94a3b8;
         }
 
         input {
             width: 100%;
-            padding: 0.75rem 2.25rem 0.75rem 2.75rem;
-            border-radius: 0.75rem;
+            padding: 0.65rem 2rem 0.65rem 2.5rem;
+            border-radius: 0.5rem;
             border: 1px solid $border-light;
             background: $bg-light;
-            font-size: 0.875rem;
+            font-size: 0.825rem;
             color: $text-main;
             outline: none;
             transition: all 0.3s ease;
@@ -262,11 +514,11 @@ $text-sub: #475569;
 
         .clear-btn {
             position: absolute;
-            right: 0.75rem;
+            right: 0.65rem;
             background: rgba(0, 0, 0, 0.06);
             border: none;
-            width: 1.5rem;
-            height: 1.5rem;
+            width: 1.25rem;
+            height: 1.25rem;
             border-radius: 50%;
             display: flex;
             align-items: center;
@@ -283,17 +535,17 @@ $text-sub: #475569;
     .category-scroll-wrapper {
         display: flex;
         align-items: center;
-        gap: 0.625rem;
+        gap: 0.5rem;
         overflow-x: auto;
         padding-bottom: 0.25rem;
 
         .cat-pill {
-            padding: 0.625rem 1.25rem;
+            padding: 0.45rem 0.875rem;
             border-radius: 2rem;
             border: 1px solid $border-light;
             background: $bg-light;
             color: $text-sub;
-            font-size: 0.8125rem;
+            font-size: 0.75rem;
             font-weight: 700;
             white-space: nowrap;
             cursor: pointer;
@@ -308,38 +560,34 @@ $text-sub: #475569;
                 background: var(--brand-primary);
                 color: #111827;
                 border-color: var(--brand-primary);
-                box-shadow: 0 4px 15px var(--brand-glow);
+                box-shadow: 0 4px 12px var(--brand-glow);
             }
         }
     }
 
     /* ==========================================================================
-        PRODUCTS SHOWCASE GRID
-        ========================================================================== */
-    .products-showcase-section {
-        padding-bottom: 6rem;
-    }
-
+          PRODUCTS 3-COLUMN SHOWCASE GRID
+          ========================================================================== */
     .industrial-grid {
         display: grid;
         grid-template-columns: repeat(3, 1fr);
-        gap: 2rem;
+        gap: 1.25rem;
     }
 
     .industrial-product-card {
         background: #ffffff;
         border: 1px solid $border-light;
-        border-radius: 1.25rem;
-        padding: 1.75rem;
+        border-radius: 1rem;
+        padding: 1.25rem;
         box-shadow: 0 4px 20px rgba(0, 0, 0, 0.02);
         display: flex;
         flex-direction: column;
         transition: all 0.35s ease;
 
         &:hover {
-            transform: translateY(-5px);
+            transform: translateY(-4px);
             border-color: var(--brand-border-glow);
-            box-shadow: 0 15px 35px var(--brand-glow);
+            box-shadow: 0 12px 30px var(--brand-glow);
 
             .product-image-frame .prod-img {
                 transform: scale(1.05);
@@ -351,21 +599,21 @@ $text-sub: #475569;
         display: flex;
         align-items: center;
         justify-content: space-between;
-        margin-bottom: 1rem;
+        margin-bottom: 0.75rem;
 
         .product-tag {
-            font-size: 0.6875rem;
+            font-size: 0.6rem;
             font-weight: 800;
             text-transform: uppercase;
-            padding: 0.25rem 0.625rem;
-            border-radius: 0.5rem;
+            padding: 0.2rem 0.4rem;
+            border-radius: 0.3rem;
             background: var(--brand-badge-bg);
             color: var(--brand-primary);
             transition: all 0.3s ease;
         }
 
         .product-cat-tag {
-            font-size: 0.75rem;
+            font-size: 0.675rem;
             font-weight: 600;
             color: #94a3b8;
         }
@@ -375,26 +623,20 @@ $text-sub: #475569;
         position: relative;
         width: 100%;
         height: 15rem;
+        padding: 1rem;
         background: linear-gradient(135deg, #f1f5f9 0%, #e2e8f0 100%);
-        border-radius: 0.85rem;
+        border-radius: 0.6rem;
         overflow: hidden;
         display: flex;
         align-items: center;
         justify-content: center;
-        margin-bottom: 1.25rem;
+        margin-bottom: 1rem;
 
         .prod-img {
             width: 100%;
             height: 100%;
             object-fit: contain;
             transition: transform 0.4s ease;
-        }
-
-        .img-fallback-icon {
-            position: absolute;
-            color: #94a3b8;
-            z-index: 1;
-            opacity: 0.6;
         }
     }
 
@@ -404,29 +646,33 @@ $text-sub: #475569;
         flex: 1;
 
         h3 {
-            font-size: 1.1875rem;
+            font-size: 1.025rem;
             font-weight: 800;
             color: $text-main;
-            margin-bottom: 0.5rem;
-            line-height: 1.35;
+            margin-bottom: 0.35rem;
+            line-height: 1.3;
         }
 
         p {
-            font-size: 0.875rem;
+            font-size: 0.775rem;
             color: $text-sub;
-            line-height: 1.6;
-            margin-bottom: 1.25rem;
+            line-height: 1.5;
+            margin-bottom: 1rem;
+            display: -webkit-box;
+            -webkit-line-clamp: 2;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
         }
     }
 
     .specs-pill-grid {
         display: grid;
         grid-template-columns: 1fr 1fr;
-        gap: 0.75rem;
+        gap: 0.5rem;
         background: $bg-light;
-        padding: 0.875rem 1rem;
-        border-radius: 0.75rem;
-        margin-bottom: 1.5rem;
+        padding: 0.6rem 0.75rem;
+        border-radius: 0.5rem;
+        margin-bottom: 1rem;
         border: 1px solid $border-light;
 
         .spec-box {
@@ -434,14 +680,14 @@ $text-sub: #475569;
             flex-direction: column;
 
             span {
-                font-size: 0.6875rem;
+                font-size: 0.6rem;
                 color: #94a3b8;
                 text-transform: uppercase;
                 font-weight: 700;
             }
 
             strong {
-                font-size: 0.875rem;
+                font-size: 0.775rem;
                 color: $text-main;
                 font-weight: 800;
             }
@@ -452,16 +698,16 @@ $text-sub: #475569;
         margin-top: auto;
         display: flex;
         align-items: center;
-        gap: 0.75rem;
+        gap: 0.5rem;
 
         .btn-outline-spec {
             flex: 1;
-            padding: 0.75rem;
-            border-radius: 0.75rem;
+            padding: 0.55rem;
+            border-radius: 0.5rem;
             border: 1px solid $border-light;
             background: transparent;
             color: $text-main;
-            font-size: 0.8125rem;
+            font-size: 0.725rem;
             font-weight: 700;
             cursor: pointer;
             transition: all 0.3s ease;
@@ -477,15 +723,15 @@ $text-sub: #475569;
             display: flex;
             align-items: center;
             justify-content: center;
-            gap: 0.4rem;
-            padding: 0.75rem;
-            border-radius: 0.75rem;
+            gap: 0.25rem;
+            padding: 0.55rem;
+            border-radius: 0.5rem;
             background: var(--brand-primary);
             color: #111827;
             text-decoration: none;
-            font-size: 0.8125rem;
+            font-size: 0.725rem;
             font-weight: 700;
-            box-shadow: 0 4px 15px var(--brand-glow);
+            box-shadow: 0 4px 12px var(--brand-glow);
             transition: all 0.3s ease;
 
             &:hover {
@@ -497,13 +743,13 @@ $text-sub: #475569;
     }
 
     /* ==========================================================================
-        EMPTY STATE
-        ========================================================================== */
+          EMPTY STATE
+          ========================================================================== */
     .empty-catalog-state {
         text-align: center;
-        padding: 5rem 1.5rem;
+        padding: 4rem 1.5rem;
         background: #ffffff;
-        border-radius: 1.25rem;
+        border-radius: 1rem;
         border: 1px solid $border-light;
         box-shadow: 0 4px 20px rgba(0, 0, 0, 0.02);
 
@@ -513,32 +759,32 @@ $text-sub: #475569;
         }
 
         h3 {
-            font-size: 1.5rem;
+            font-size: 1.25rem;
             font-weight: 800;
             color: $text-main;
             margin-bottom: 0.5rem;
         }
 
         p {
-            font-size: 0.9375rem;
+            font-size: 0.85rem;
             color: $text-sub;
-            margin-bottom: 1.5rem;
+            margin-bottom: 1.25rem;
         }
 
         .btn-reset-filters {
-            padding: 0.75rem 1.75rem;
+            padding: 0.6rem 1.25rem;
             background: var(--brand-primary);
             color: #111827;
             border: none;
-            border-radius: 0.75rem;
+            border-radius: 0.5rem;
             font-weight: 700;
             cursor: pointer;
         }
     }
 
     /* ==========================================================================
-        MODAL POPUP DIALOG
-        ========================================================================== */
+          MODAL DIALOG (PRODUCT DETAILS)
+          ========================================================================== */
     .modal-backdrop-blur {
         position: fixed;
         inset: 0;
@@ -554,9 +800,9 @@ $text-sub: #475569;
     .modal-dialog-box {
         background: #ffffff;
         width: 100%;
-        max-width: 34rem;
-        border-radius: 1.5rem;
-        padding: 2.5rem;
+        max-width: 32rem;
+        border-radius: 1rem;
+        padding: 2rem;
         position: relative;
         box-shadow: 0 25px 50px rgba(0, 0, 0, 0.25);
         animation: modalScaleIn 0.3s cubic-bezier(0.16, 1, 0.3, 1);
@@ -567,8 +813,8 @@ $text-sub: #475569;
             right: 1.25rem;
             background: $bg-light;
             border: none;
-            width: 2.25rem;
-            height: 2.25rem;
+            width: 2rem;
+            height: 2rem;
             border-radius: 50%;
             display: flex;
             align-items: center;
@@ -583,10 +829,10 @@ $text-sub: #475569;
         }
 
         .modal-heading-group {
-            margin-bottom: 1.5rem;
+            margin-bottom: 1.25rem;
 
             .modal-badge-tag {
-                font-size: 0.6875rem;
+                font-size: 0.65rem;
                 font-weight: 800;
                 color: var(--brand-primary);
                 text-transform: uppercase;
@@ -594,15 +840,15 @@ $text-sub: #475569;
             }
 
             h2 {
-                font-size: 1.75rem;
+                font-size: 1.35rem;
                 font-weight: 800;
                 color: $text-main;
-                margin-top: 0.25rem;
-                margin-bottom: 0.25rem;
+                margin-top: 0.2rem;
+                margin-bottom: 0.2rem;
             }
 
             p {
-                font-size: 0.8125rem;
+                font-size: 0.75rem;
                 color: #94a3b8;
                 font-weight: 600;
             }
@@ -610,29 +856,29 @@ $text-sub: #475569;
 
         .modal-content-body {
             p {
-                font-size: 0.9375rem;
+                font-size: 0.85rem;
                 color: $text-sub;
-                line-height: 1.65;
-                margin-bottom: 1.75rem;
+                line-height: 1.5;
+                margin-bottom: 1.25rem;
             }
         }
 
         .modal-specs-table {
             display: flex;
             flex-direction: column;
-            gap: 0.75rem;
+            gap: 0.5rem;
             background: $bg-light;
-            padding: 1.25rem;
-            border-radius: 0.85rem;
+            padding: 0.875rem 1rem;
+            border-radius: 0.6rem;
             border: 1px solid $border-light;
-            margin-bottom: 2rem;
+            margin-bottom: 1.5rem;
 
             .m-row {
                 display: flex;
                 align-items: center;
                 justify-content: space-between;
-                font-size: 0.875rem;
-                padding-bottom: 0.5rem;
+                font-size: 0.8rem;
+                padding-bottom: 0.4rem;
                 border-bottom: 1px dashed rgba(0, 0, 0, 0.08);
 
                 &:last-child {
@@ -652,24 +898,48 @@ $text-sub: #475569;
         }
 
         .modal-footer-actions {
+            display: flex;
+            flex-direction: column;
+            gap: 0.625rem;
+
             .btn-primary-full {
                 display: flex;
                 align-items: center;
                 justify-content: center;
                 gap: 0.5rem;
                 width: 100%;
-                padding: 0.875rem;
+                padding: 0.65rem;
                 background: var(--brand-primary);
                 color: #111827;
                 text-decoration: none;
-                border-radius: 0.75rem;
+                border-radius: 0.5rem;
                 font-weight: 700;
-                box-shadow: 0 4px 20px var(--brand-glow);
+                box-shadow: 0 4px 15px var(--brand-glow);
                 transition: all 0.3s ease;
 
                 &:hover {
                     background: var(--brand-primary-dark);
                     color: #ffffff;
+                }
+            }
+
+            .btn-whatsapp-modal {
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                gap: 0.5rem;
+                width: 100%;
+                padding: 0.65rem;
+                background: #25D366;
+                color: #ffffff;
+                border: none;
+                border-radius: 0.5rem;
+                font-weight: 700;
+                cursor: pointer;
+                transition: background 0.2s ease;
+
+                &:hover {
+                    background: #20ba5a;
                 }
             }
         }
@@ -688,20 +958,99 @@ $text-sub: #475569;
     }
 
     /* ==========================================================================
-        RESPONSIVE MEDIA QUERIES
-        ========================================================================== */
+          RESPONSIVE MEDIA QUERIES (MOBILE BRAND POPUP MODAL)
+          ========================================================================== */
     @media (max-width: 1200px) {
         .industrial-grid {
             grid-template-columns: repeat(2, 1fr);
         }
+    }
 
-        .brand-highlight-card {
-            flex-direction: column;
-            align-items: flex-start;
+    @media (max-width: 1024px) {
+        .catalog-main-layout {
+            grid-template-columns: 1fr;
+        }
+
+        .mobile-brand-toggle-bar {
+            display: block;
+        }
+
+        /* CENTERED POPUP MODAL FOR MOBILE BRAND SELECTOR */
+        .amazon-sidebar {
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%) scale(0.95);
+            width: 90%;
+            max-width: 24rem;
+            max-height: 85vh;
+            z-index: 1100;
+            border-radius: 1rem;
+            overflow-y: auto;
+            background: #ffffff;
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+            box-shadow: 0 25px 50px rgba(0, 0, 0, 0.25);
+            padding: 1.75rem;
+
+            &.mobile-modal-open {
+                opacity: 1;
+                visibility: visible;
+                transform: translate(-50%, -50%) scale(1);
+            }
+
+            .sidebar-header-mobile {
+                display: flex;
+            }
+
+            .sidebar-section {
+                h4 {
+                    display: none;
+                }
+
+                .sidebar-links-list {
+                    gap: 0.5rem;
+
+                    .sidebar-link-item {
+                        padding: 0.875rem 1rem;
+                        background: $bg-light;
+                        border: 1px solid $border-light;
+                        border-radius: 0.6rem;
+                        border-left: 4px solid transparent;
+
+                        .link-text {
+                            font-size: 0.95rem;
+                            font-weight: 700;
+                            color: $text-main;
+                        }
+
+                        &:hover {
+                            background: $border-light;
+                        }
+
+                        &.active {
+                            background: var(--brand-badge-bg);
+                            border-color: var(--brand-border-glow);
+                            border-left-color: var(--brand-primary);
+
+                            .link-text {
+                                color: var(--brand-primary);
+                            }
+                        }
+                    }
+                }
+            }
         }
     }
 
-    @media (max-width: 992px) {
+    @media (max-width: 768px) {
+        padding-top: 3rem;
+
+        .industrial-grid {
+            grid-template-columns: 1fr;
+        }
+
         .catalog-controls {
             flex-direction: column;
             align-items: stretch;
@@ -711,24 +1060,23 @@ $text-sub: #475569;
             max-width: 100%;
         }
 
-        .catalog-hero .hero-title {
-            font-size: 2.5rem;
-        }
-    }
-
-    @media (max-width: 768px) {
-        .industrial-grid {
-            grid-template-columns: 1fr;
-        }
-
-        .brand-switcher-pills {
+        .brand-highlight-card {
             flex-direction: column;
-            width: 100%;
+            align-items: flex-start;
 
-            .brand-tab-btn {
+            .brand-stats-row {
                 width: 100%;
-                justify-content: center;
+                display: grid;
+                grid-template-columns: 1fr 1fr;
+
+                .b-stat {
+                    min-width: 0;
+                }
             }
+        }
+
+        .catalog-hero .hero-title {
+            font-size: 2rem;
         }
     }
 }

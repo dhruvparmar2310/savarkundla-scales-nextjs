@@ -25,7 +25,8 @@ export const productCategories = [
   
       brands: [
         "sathyam",
-        "jackson"
+        "jackson",
+        "phoenix"
       ]
     },
   
@@ -41,7 +42,8 @@ export const productCategories = [
   
       brands: [
         "sathyam",
-        "jackson"
+        "jackson",
+        "phoenix"
       ]
     },
   
@@ -73,7 +75,7 @@ export const productCategories = [
   
       brands: [
         "sathyam",
-        "jackson"
+        "jackson",
       ]
     },
   ];

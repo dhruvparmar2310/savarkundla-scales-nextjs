@@ -10,25 +10,32 @@ import {
     ShieldCheck,
     ArrowRight,
     X,
-    Layers
+    SlidersHorizontal
 } from 'lucide-react';
+import { FaWhatsapp } from 'react-icons/fa';
+import { useRouter } from 'next/router';
+import { useMediaQuery } from '@/hooks/useMediaQuery';
 
 if (typeof window !== 'undefined') {
     gsap.registerPlugin(ScrollTrigger);
 }
 
 const WEBSITE_URL = "https://savarkundla-scales.vercel.app";
+const WHATSAPP_PHONE_NUMBER = "919391023647";
+
 const BRANDS_DATA = [
     {
         slug: "sathyam-digital-scale",
         name: "Sathyam Digital Scale",
+        shortName: "Sathyam",
+        tagline: "Heavy Industrial & Commercial Platform Solutions",
         theme: {
             primary: "#1E88E5",
             primaryDark: "#1565C0",
             glow: "rgba(30, 136, 229, 0.25)",
             badgeBg: "rgba(30, 136, 229, 0.12)",
             borderGlow: "rgba(30, 136, 229, 0.35)",
-            heroGradient: "linear-gradient(180deg, #060b18 0%, #0a1428 100%)"
+            heroGradient: "linear-gradient(135deg, rgb(0 66 126) 0%, rgb(0 22 46) 100%)"
         },
         shortDescription: "Manufacturer of digital weighing scales for retail, industrial and commercial applications.",
         about: {
@@ -110,27 +117,22 @@ const BRANDS_DATA = [
     {
         slug: "phoenix-true-way-to-weigh",
         name: "Phoenix True Way To Weigh",
-
+        shortName: "Phoenix",
+        tagline: "Nitiraj Engineers Ltd. Flagship Precision",
         theme: {
-            primary: "#1E88E5",
-            primaryDark: "#1565C0",
-            glow: "rgba(30,136,229,0.25)",
-            badgeBg: "rgba(30,136,229,0.12)",
-            borderGlow: "rgba(30,136,229,0.35)",
-            heroGradient:
-                "linear-gradient(180deg, #071321 0%, #0D1E33 100%)"
+            primary: "#00E676",
+            primaryDark: "#00C853",
+            glow: "rgba(0, 230, 118, 0.25)",
+            badgeBg: "rgba(0, 230, 118, 0.12)",
+            borderGlow: "rgba(0, 230, 118, 0.35)",
+            heroGradient: "linear-gradient(135deg, rgb(0 95 47) 0%, rgb(0 37 22) 100%)"
         },
-
-        shortDescription:
-            "Phoenix by Nitiraj Engineers Ltd. manufactures premium electronic weighing scales for commercial, industrial and healthcare applications.",
-
+        shortDescription: "Phoenix by Nitiraj Engineers Ltd. manufactures premium electronic weighing scales for commercial, industrial and healthcare applications.",
         about: {
             badge: "AUTHORIZED PARTNER BRAND",
             title: "India's Trusted Weighing Solutions",
-            description:
-                "Phoenix is the flagship weighing scale brand of Nitiraj Engineers Ltd., offering highly accurate electronic weighing solutions for retail stores, warehouses, industries, hospitals and commercial establishments. Every product is engineered for reliability, durability and long-lasting precision."
+            description: "Phoenix is the flagship weighing scale brand of Nitiraj Engineers Ltd., offering highly accurate electronic weighing solutions for retail stores, warehouses, industries, hospitals and commercial establishments."
         },
-
         categories: [
             "All",
             "Adult Weighing Scales",
@@ -139,7 +141,6 @@ const BRANDS_DATA = [
             "Bench Scales",
             "Tabletop Scales"
         ],
-
         products: [
             {
                 id: "phx-1",
@@ -151,7 +152,6 @@ const BRANDS_DATA = [
                 desc: "Digital personal weighing scale suitable for hospitals, clinics, gyms and healthcare facilities with high measurement accuracy.",
                 image: "/images/brands/phoenix/adult-weighing-scale.png"
             },
-
             {
                 id: "phx-2",
                 name: "Hanging Scale",
@@ -162,7 +162,6 @@ const BRANDS_DATA = [
                 desc: "Heavy-duty electronic hanging scale designed for agricultural markets, warehouses, fisheries and industrial material weighing.",
                 image: "/images/brands/phoenix/hanging-scale.png"
             },
-
             {
                 id: "phx-3",
                 name: "NHS Hanging Scale",
@@ -173,7 +172,6 @@ const BRANDS_DATA = [
                 desc: "High-strength NHS series hanging scale featuring bright LED display, rechargeable battery and durable metal construction.",
                 image: "/images/brands/phoenix/NHS-hanging-scale.png"
             },
-
             {
                 id: "phx-4",
                 name: "Heavy Duty Platform Scale",
@@ -184,7 +182,6 @@ const BRANDS_DATA = [
                 desc: "Industrial platform weighing scale built for factories, logistics centres and warehouses requiring reliable heavy-load measurements.",
                 image: "/images/brands/phoenix/heavy-duty-platform-scale.png"
             },
-
             {
                 id: "phx-5",
                 name: "Premium Bench Scale (NBW Series)",
@@ -195,7 +192,6 @@ const BRANDS_DATA = [
                 desc: "Premium stainless steel bench weighing scale with high-precision load cell, ideal for packaging, manufacturing and retail applications.",
                 image: "/images/brands/phoenix/Premium_Bench_Scale_NBW_Series.png"
             },
-
             {
                 id: "phx-6",
                 name: "Smart Tabletop Scale",
@@ -211,13 +207,15 @@ const BRANDS_DATA = [
     {
         slug: "jackson-electronics",
         name: "Jackson Electronics",
+        shortName: "Jackson",
+        tagline: "Commercial & Retail Excellence",
         theme: {
             primary: "#FFB300",
             primaryDark: "#FF8F00",
             glow: "rgba(255, 179, 0, 0.25)",
             badgeBg: "rgba(255, 179, 0, 0.15)",
             borderGlow: "rgba(255, 179, 0, 0.4)",
-            heroGradient: "linear-gradient(180deg, #120e06 0%, #1a1408 100%)"
+            heroGradient: "linear-gradient(135deg, rgb(169 120 0) 0%, rgb(40 28 0) 100%)"
         },
         shortDescription: "Reliable digital weighing scales for commercial, retail and industrial use.",
         about: {
@@ -319,23 +317,42 @@ const BRANDS_DATA = [
 ];
 
 export default function ProductsPage () {
+    const router = useRouter();
     const heroRef = useRef(null);
-    const catalogRef = useRef(null);
     const gridRef = useRef(null);
+    const isMobile = useMediaQuery('(max-width: 1024px)');
 
     const [activeBrandSlug, setActiveBrandSlug] = useState('sathyam-digital-scale');
     const [activeCategory, setActiveCategory] = useState('All');
     const [searchQuery, setSearchQuery] = useState('');
     const [selectedProduct, setSelectedProduct] = useState(null);
+    const [mobileDrawerOpen, setMobileDrawerOpen] = useState(false);
 
     const currentBrand = BRANDS_DATA.find(b => b.slug === activeBrandSlug) || BRANDS_DATA[0];
+
+    useEffect(() => {
+        if (!router.isReady) return;
+
+        const { brand, category } = router.query;
+
+        if (brand) {
+            const brandExists = BRANDS_DATA.find((b) => b.slug === brand);
+            if (brandExists) {
+                setActiveBrandSlug(brand);
+            }
+        }
+
+        if (category) {
+            setActiveCategory(category);
+        }
+    }, [router.isReady, router.query]);
 
     useEffect(() => {
         const ctx = gsap.context(() => {
             gsap.fromTo(
                 '.hero-anim-item',
-                { y: 40, opacity: 0 },
-                { y: 0, opacity: 1, duration: 0.9, stagger: 0.12, ease: 'power3.out' }
+                { y: 30, opacity: 0 },
+                { y: 0, opacity: 1, duration: 0.8, stagger: 0.1, ease: 'power3.out' }
             );
         });
         return () => ctx.revert();
@@ -348,7 +365,7 @@ export default function ProductsPage () {
             gsap.fromTo(
                 cards,
                 { y: 30, opacity: 0, scale: 0.98 },
-                { y: 0, opacity: 1, scale: 1, duration: 0.5, stagger: 0.06, ease: 'power2.out' }
+                { y: 0, opacity: 1, scale: 1, duration: 0.4, stagger: 0.05, ease: 'power2.out' }
             );
         }
     }, [activeBrandSlug, activeCategory, searchQuery]);
@@ -361,188 +378,28 @@ export default function ProductsPage () {
         return matchesCategory && matchesSearch;
     });
 
+    const handleWhatsAppInquiry = (product) => {
+        const productImageUrl = `${WEBSITE_URL}${product.image}`;
+        const message =
+            `Hello, I am interested in inquiring about this product:\n\n` +
+            `*Brand:* ${currentBrand.name}\n` +
+            `*Product:* ${product.name}\n` +
+            `*Category:* ${product.category}\n` +
+            `*Capacity:* ${product.capacity}\n` +
+            `*Accuracy:* ${product.accuracy}\n` +
+            `*Image Link:* ${productImageUrl}\n\n` +
+            `Please share pricing and availability details.`;
+
+        const encodedMessage = encodeURIComponent(message);
+        window.open(`https://wa.me/${WHATSAPP_PHONE_NUMBER}?text=${encodedMessage}`, '_blank');
+    };
+
     return (
         <>
             <Head>
-                <title>
-                    Digital Weighing Scales | Platform, Bench, Hanging & Table Top Scales | Savarkundla Scales
-                </title>
-
-                <meta
-                    name="description"
-                    content="Browse premium digital weighing scales from Phoenix, Sathyam Digital Scale and Jackson Electronics. Explore platform scales, bench scales, tabletop scales, hanging scales, adult weighing scales and industrial weighing machines in Hyderabad."
-                />
-
-                <meta
-                    name="keywords"
-                    content="
-Digital Weighing Scales,
-Platform, Bench, Hanging & Table Top Scales,
-Phoenix, Sathyam Digital Scale, Jackson Electronics,
-Savarkundla Scales,
-Savarkundla Scales Hyderabad,
-Digital weighing scales,
-Electronic weighing machine,
-Industrial weighing scale,
-Commercial weighing scale,
-Platform weighing scale,
-Heavy duty platform scale,
-Bench weighing scale,
-Table top weighing scale,
-Tabletop weighing machine,
-Mini weighing scale,
-Hanging weighing scale,
-Adult weighing scale,
-Retail weighing scale,
-Warehouse weighing scale,
-Legal Metrology weighing scale,
-Digital weighing machine,
-Industrial weighing machine,
-Phoenix weighing scale,
-Phoenix True Way To Weigh,
-Sathyam Digital Scale,
-Jackson Electronics,
-Best weighing scale,
-Weighing scale supplier Hyderabad,
-Weighing scale dealer Hyderabad,
-Digital weighing scale near me,
-Platform weighing scale near me,
-Industrial weighing machine near me,
-Commercial weighing scale near me,
-Electronic weighing scale near me,
-Buy weighing scale Hyderabad,
-Buy digital weighing machine,
-Weighing scale shop near me
-"
-                />
-
-                <meta name="author" content="Savarkundla Scales" />
-                <meta name="robots" content="index,follow,max-image-preview:large" />
-
+                <title>Digital Weighing Scales | Platform, Bench, Hanging & Table Top Scales | Savarkundla Scales</title>
+                <meta name="description" content="Browse premium digital weighing scales from Phoenix, Sathyam Digital Scale and Jackson Electronics." />
                 <link rel="canonical" href={`${WEBSITE_URL}/products`} />
-                <link rel="icon" href="/favicon.ico" sizes="any" />
-
-                {/* Open Graph */}
-                <meta property="og:type" content="website" />
-                <meta property="og:locale" content="en_IN" />
-                <meta
-                    property="og:title"
-                    content="Digital Weighing Scales | Savarkundla Scales"
-                />
-                <meta
-                    property="og:description"
-                    content="Explore industrial, commercial and retail weighing scales from Phoenix, Sathyam and Jackson. Platform scales, hanging scales, tabletop scales, bench scales and more."
-                />
-                <meta
-                    property="og:url"
-                    content={`${WEBSITE_URL}/products`}
-                />
-                <meta
-                    property="og:site_name"
-                    content="Savarkundla Scales"
-                />
-                <meta
-                    property="og:image"
-                    content={`${WEBSITE_URL}/images/main-logo.png`}
-                />
-
-                {/* Twitter */}
-                <meta name="twitter:card" content="summary_large_image" />
-                <meta
-                    name="twitter:title"
-                    content="Digital Weighing Scales | Savarkundla Scales"
-                />
-                <meta
-                    name="twitter:description"
-                    content="Browse premium weighing scales from trusted brands in Hyderabad."
-                />
-                <meta
-                    name="twitter:image"
-                    content={`${WEBSITE_URL}/images/main-logo.png`}
-                />
-
-                <script
-                    type="application/ld+json"
-                    dangerouslySetInnerHTML={{
-                        __html: JSON.stringify([
-                            {
-                                "@context": "https://schema.org",
-                                "@type": "CollectionPage",
-                                "@id": `${WEBSITE_URL}/products`,
-                                "url": `${WEBSITE_URL}/products`,
-                                "name": "Digital Weighing Scales",
-                                "description": "Browse industrial, commercial and retail weighing scales from trusted brands."
-                            },
-                            {
-                                "@context": "https://schema.org",
-                                "@type": "ItemList",
-                                "name": "Weighing Scale Categories",
-                                "itemListElement": [
-                                    {
-                                        "@type": "ListItem",
-                                        "position": 1,
-                                        "name": "Platform Weighing Scales"
-                                    },
-                                    {
-                                        "@type": "ListItem",
-                                        "position": 2,
-                                        "name": "Bench Weighing Scales"
-                                    },
-                                    {
-                                        "@type": "ListItem",
-                                        "position": 3,
-                                        "name": "Table Top Weighing Scales"
-                                    },
-                                    {
-                                        "@type": "ListItem",
-                                        "position": 4,
-                                        "name": "Mini Weighing Scales"
-                                    },
-                                    {
-                                        "@type": "ListItem",
-                                        "position": 5,
-                                        "name": "Hanging Weighing Scales"
-                                    },
-                                    {
-                                        "@type": "ListItem",
-                                        "position": 6,
-                                        "name": "Adult Weighing Scales"
-                                    },
-                                    {
-                                        "@type": "ListItem",
-                                        "position": 7,
-                                        "name": "Heavy Duty Platform Scales"
-                                    }
-                                ]
-                            },
-                            {
-                                "@context": "https://schema.org",
-                                "@type": "Organization",
-                                "name": "Savarkundla Scales",
-                                "url": WEBSITE_URL,
-                                "logo": `${WEBSITE_URL}/images/main-logo.png`
-                            },
-                            {
-                                "@context": "https://schema.org",
-                                "@type": "BreadcrumbList",
-                                "itemListElement": [
-                                    {
-                                        "@type": "ListItem",
-                                        "position": 1,
-                                        "name": "Home",
-                                        "item": WEBSITE_URL
-                                    },
-                                    {
-                                        "@type": "ListItem",
-                                        "position": 2,
-                                        "name": "Products",
-                                        "item": `${WEBSITE_URL}/products`
-                                    }
-                                ]
-                            }
-                        ])
-                    }}
-                />
             </Head>
 
             <main
@@ -555,8 +412,12 @@ Weighing scale shop near me
                     '--brand-border-glow': currentBrand.theme.borderGlow,
                 }}
             >
-                {/* ================= HERO SECTION ================= */}
-                <section ref={heroRef} className="catalog-hero" style={{ background: currentBrand.theme.heroGradient }}>
+                {/* ================= HERO SECTION WITH DYNAMIC BACKGROUND ================= */}
+                <section
+                    ref={heroRef}
+                    className="catalog-hero"
+                    style={{ background: currentBrand.theme.heroGradient }}
+                >
                     <div className="hero-glow-bg" style={{ background: `radial-gradient(circle, ${currentBrand.theme.glow} 0%, transparent 70%)` }} />
                     <div className="container hero-container">
                         <div className="hero-badge hero-anim-item">
@@ -568,34 +429,85 @@ Weighing scale shop near me
                             <span className="text-gradient">Leading Manufacturing Brands</span>
                         </h1>
                         <p className="hero-subtitle hero-anim-item">
-                            Browse high-performance weighing instruments built for heavy industrial yards, commercial retail counters, and strict laboratory accuracy.
+                            Explore specialized industrial yards, retail counters, and lab-grade accuracy systems from our authorized partner brands.
                         </p>
-
-                        <div className="brand-switcher-pills hero-anim-item">
-                            {BRANDS_DATA.map((brand) => (
-                                <button
-                                    key={brand.slug}
-                                    className={`brand-tab-btn ${activeBrandSlug === brand.slug ? 'active' : ''}`}
-                                    onClick={() => {
-                                        setActiveBrandSlug(brand.slug);
-                                        setActiveCategory('All');
-                                        setSearchQuery('');
-                                    }}
-                                >
-                                    <Layers size={16} />
-                                    <span>{brand.name}</span>
-                                </button>
-                            ))}
-                        </div>
                     </div>
                 </section>
 
-                {/* ================= BRAND BANNER / ABOUT INFO ================= */}
-                <section className="brand-info-section">
-                    <div className="container">
+                {/* ================= MOBILE BRAND DRAWER TOGGLE ================= */}
+                {isMobile && !mobileDrawerOpen && (
+                    <div
+                        className="mobile-brand-toggle-bar"
+                        style={{ display: mobileDrawerOpen ? 'none' : 'block' }}
+                    >
+                        <button
+                            className="mobile-filter-btn"
+                            onClick={() => setMobileDrawerOpen(true)}
+                        >
+                            <SlidersHorizontal size={16} />
+                            <span>Select Brand: <strong>{currentBrand.shortName}</strong></span>
+                        </button>
+                    </div>
+                )}
+
+                {/* ================= MAIN CONTENT LAYOUT ================= */}
+                <div className="container catalog-main-layout">
+
+                    {/* LEFT SIDEBAR (MIGRATED TO POPUP MODAL ON MOBILE) */}
+                    <aside className={`amazon-sidebar ${mobileDrawerOpen ? 'mobile-modal-open' : ''}`}>
+                        <div className="sidebar-header-mobile">
+                            <h3>Select Brand</h3>
+                            <button className="close-drawer" onClick={() => setMobileDrawerOpen(false)}>
+                                <X size={18} />
+                            </button>
+                        </div>
+
+                        <div className="sidebar-section">
+                            <h4>Brands</h4>
+                            <ul className="sidebar-links-list">
+                                {BRANDS_DATA.map((brand) => {
+                                    const isActive = activeBrandSlug === brand.slug;
+                                    return (
+                                        <li key={brand.slug}>
+                                            <button
+                                                className={`sidebar-link-item ${isActive ? 'active' : ''}`}
+                                                onClick={() => {
+                                                    setActiveBrandSlug(brand.slug);
+                                                    setActiveCategory('All');
+                                                    setSearchQuery('');
+                                                    setMobileDrawerOpen(false);
+                                                    router.replace(
+                                                        { pathname: '/products', query: { brand: brand.slug, category: 'All' } },
+                                                        undefined,
+                                                        { shallow: true }
+                                                    );
+                                                }}
+                                            >
+                                                <span className="link-text">{brand.name}</span>
+                                            </button>
+                                        </li>
+                                    );
+                                })}
+                            </ul>
+                        </div>
+                    </aside>
+
+                    {/* MOBILE MODAL BACKDROP BLUR */}
+                    {mobileDrawerOpen && (
+                        <div className="modal-backdrop-blur mobile-sidebar-backdrop" onClick={() => setMobileDrawerOpen(false)} />
+                    )}
+
+                    {/* RIGHT CONTENT AREA */}
+                    <div className="catalog-content-area">
+
+                        {/* PREMIUM REDESIGNED BRAND INFO BANNER */}
                         <div className="brand-highlight-card">
+                            <div className="brand-glow-fx" />
                             <div className="brand-info-content">
-                                <span className="brand-badge-sm">{currentBrand.about.badge}</span>
+                                <div className="brand-badge-wrapper">
+                                    <ShieldCheck size={14} />
+                                    <span>{currentBrand.about.badge}</span>
+                                </div>
                                 <h2>{currentBrand.about.title}</h2>
                                 <p>{currentBrand.about.description}</p>
                             </div>
@@ -606,22 +518,18 @@ Weighing scale shop near me
                                 </div>
                                 <div className="b-stat">
                                     <strong>100%</strong>
-                                    <span>Stamped</span>
+                                    <span>Legal Stamped</span>
                                 </div>
                             </div>
                         </div>
-                    </div>
-                </section>
 
-                {/* ================= FILTER & SEARCH BAR ================= */}
-                <section ref={catalogRef} className="catalog-controls-section">
-                    <div className="container">
+                        {/* FILTER & SEARCH BAR */}
                         <div className="catalog-controls">
                             <div className="catalog-search-box">
                                 <Search size={18} className="search-icon" />
                                 <input
                                     type="text"
-                                    placeholder={`Search ${currentBrand.name} models...`}
+                                    placeholder={`Search ${currentBrand.shortName} models...`}
                                     value={searchQuery}
                                     onChange={(e) => setSearchQuery(e.target.value)}
                                 />
@@ -637,19 +545,22 @@ Weighing scale shop near me
                                     <button
                                         key={idx}
                                         className={`cat-pill ${activeCategory === cat ? 'active' : ''}`}
-                                        onClick={() => setActiveCategory(cat)}
+                                        onClick={() => {
+                                            setActiveCategory(cat);
+                                            router.replace(
+                                                { pathname: '/products', query: { brand: activeBrandSlug, category: cat } },
+                                                undefined,
+                                                { shallow: true }
+                                            );
+                                        }}
                                     >
                                         {cat}
                                     </button>
                                 ))}
                             </div>
                         </div>
-                    </div>
-                </section>
 
-                {/* ================= PRODUCTS GRID ================= */}
-                <section className="products-showcase-section">
-                    <div className="container">
+                        {/* PRODUCTS GRID */}
                         {filteredProducts.length > 0 ? (
                             <div ref={gridRef} className="industrial-grid">
                                 {filteredProducts.map((product) => (
@@ -670,9 +581,13 @@ Weighing scale shop near me
                                                     e.currentTarget.style.display = 'none';
                                                 }}
                                             />
-                                            {/* <div className="img-fallback-icon">
-                                                <Scale size={36} />
-                                            </div> */}
+                                            <button
+                                                className="btn-whatsapp-corner"
+                                                onClick={() => handleWhatsAppInquiry(product)}
+                                                title="Enquire on WhatsApp"
+                                            >
+                                                <FaWhatsapp size={18} />
+                                            </button>
                                         </div>
 
                                         <div className="product-card-details">
@@ -695,11 +610,11 @@ Weighing scale shop near me
                                                     className="btn-outline-spec"
                                                     onClick={() => setSelectedProduct(product)}
                                                 >
-                                                    <span>Quick Specs</span>
+                                                    <span>Details</span>
                                                 </button>
                                                 <Link href="/contact" className="btn-solid-quote">
                                                     <span>Get Quote</span>
-                                                    <ArrowRight size={15} />
+                                                    <ArrowRight size={14} />
                                                 </Link>
                                             </div>
                                         </div>
@@ -723,9 +638,10 @@ Weighing scale shop near me
                             </div>
                         )}
                     </div>
-                </section>
 
-                {/* ================= QUICK SPECS MODAL ================= */}
+                </div>
+
+                {/* ================= MODAL ================= */}
                 {selectedProduct && (
                     <div className="modal-backdrop-blur" onClick={() => setSelectedProduct(null)}>
                         <div className="modal-dialog-box" onClick={(e) => e.stopPropagation()}>
@@ -767,6 +683,13 @@ Weighing scale shop near me
                                     <span>Request Official Quotation</span>
                                     <ArrowRight size={16} />
                                 </Link>
+                                <button
+                                    className="btn-whatsapp-modal"
+                                    onClick={() => handleWhatsAppInquiry(selectedProduct)}
+                                >
+                                    <FaWhatsapp size={20} />
+                                    <span>Instant WhatsApp Inquiry</span>
+                                </button>
                             </div>
                         </div>
                     </div>

@@ -20,11 +20,26 @@ const QUICK_LINKS = [
 ];
 
 const CATEGORIES = [
-  { label: 'Commercial Scales', href: '/products#commercial' },
-  { label: 'Industrial Weighing', href: '/products#industrial' },
-  { label: 'Jewelry & Precision', href: '/products#precision' },
-  { label: 'Platform Scales', href: '/products#platform' },
-  { label: 'Custom Solutions', href: '/products#custom' },
+  {
+    label: 'Sathyam Platform Scales',
+    href: '/products?brand=sathyam-digital-scale&category=Platform%20Scales',
+  },
+  {
+    label: 'Phoenix Hanging Scales',
+    href: '/products?brand=phoenix-true-way-to-weigh&category=Hanging%20Scales',
+  },
+  {
+    label: 'Phoenix Bench Scales',
+    href: '/products?brand=phoenix-true-way-to-weigh&category=Bench%20Scales',
+  },
+  {
+    label: 'Jackson Mini Scales',
+    href: '/products?brand=jackson-electronics&category=Mini%20Scales',
+  },
+  {
+    label: 'Jackson Pole Scales',
+    href: '/products?brand=jackson-electronics&category=Pole%20Scales',
+  },
 ];
 
 const MAPS_URL =
